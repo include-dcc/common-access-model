@@ -69,7 +69,6 @@ imports:
   - enums/EnumLibraryStrand
   - enums/EnumLibrarySelection
   - enums/EnumSequencingInstrument
-  - enums/EnumSequencingCenter
   - enums/EnumSequencingMode
   - enums/EnumSequencingPlatform
   - enums/EnumSequencingStrategy
