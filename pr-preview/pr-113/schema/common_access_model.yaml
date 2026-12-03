@@ -28875,30 +28875,30 @@ enums:
     title: Read Group Quality Scale
     from_schema: https://includedcc.org/common-access-model/EnumReadGroupQualityScale
     permissible_values:
-      valuesets:ILLUMINA_1_3:
-        text: valuesets:ILLUMINA_1_3
+      valuesets:SequenceQualityEncoding#ILLUMINA_1_3:
+        text: valuesets:SequenceQualityEncoding#ILLUMINA_1_3
         description: Illumina 1.3+ (PHRED+64, ASCII offset 64)
-        meaning: valuesets:ILLUMINA_1_3
+        meaning: valuesets:SequenceQualityEncoding#ILLUMINA_1_3
         title: ILLUMINA_1_3
-      valuesets:ILLUMINA_1_5:
-        text: valuesets:ILLUMINA_1_5
+      valuesets:SequenceQualityEncoding#ILLUMINA_1_5:
+        text: valuesets:SequenceQualityEncoding#ILLUMINA_1_5
         description: Illumina 1.5+ (PHRED+64, special handling for 0-2)
-        meaning: valuesets:ILLUMINA_1_5
+        meaning: valuesets:SequenceQualityEncoding#ILLUMINA_1_5
         title: ILLUMINA_1_5
-      valuesets:ILLUMINA_1_8:
-        text: valuesets:ILLUMINA_1_8
+      valuesets:SequenceQualityEncoding#ILLUMINA_1_8:
+        text: valuesets:SequenceQualityEncoding#ILLUMINA_1_8
         description: Illumina 1.8+ (PHRED+33, modern standard)
-        meaning: valuesets:ILLUMINA_1_8
+        meaning: valuesets:SequenceQualityEncoding#ILLUMINA_1_8
         title: ILLUMINA_1_8
       SANGER:
         text: SANGER
         description: Sanger/Phred+33 (PHRED scores, ASCII offset 33)
-        meaning: valuesets:SANGER
+        meaning: valuesets:SequenceQualityEncoding#SANGER
         title: SANGER
       SOLEXA:
         text: SOLEXA
         description: Solexa+64 (Solexa scores, ASCII offset 64)
-        meaning: valuesets:SOLEXA
+        meaning: valuesets:SequenceQualityEncoding#SOLEXA
         title: SOLEXA
     reachable_from:
       source_ontology: linkml:valuesets
@@ -32552,7 +32552,7 @@ classes:
     class_uri: cam:Dataset
 metamodel_version: 1.11.0
 source_file: common_access_model.yaml
-source_file_date: '2026-12-03T16:08:07'
+source_file_date: '2026-12-03T19:04:26'
 source_file_size: 45747
-generation_date: '2026-12-03T16:08:19'
+generation_date: '2026-12-03T19:04:34'
 
