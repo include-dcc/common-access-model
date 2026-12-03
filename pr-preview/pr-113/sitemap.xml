@@ -129,10 +129,6 @@
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://include-dcc.github.io/common-access-model/elements/EnumAnalyteType/</loc>
-         <lastmod>2026-12-03</lastmod>
-    </url>
-    <url>
          <loc>https://include-dcc.github.io/common-access-model/elements/EnumAssayType/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
@@ -234,10 +230,6 @@
     </url>
     <url>
          <loc>https://include-dcc.github.io/common-access-model/elements/EnumSampleCollectionMethod/</loc>
-         <lastmod>2026-12-03</lastmod>
-    </url>
-    <url>
-         <loc>https://include-dcc.github.io/common-access-model/elements/EnumSequencingCenter/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
@@ -693,10 +685,6 @@
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://include-dcc.github.io/common-access-model/elements/experiment_date/</loc>
-         <lastmod>2026-12-03</lastmod>
-    </url>
-    <url>
          <loc>https://include-dcc.github.io/common-access-model/elements/experiment_strategy/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
@@ -946,10 +934,6 @@
     </url>
     <url>
          <loc>https://include-dcc.github.io/common-access-model/elements/selection_criteria/</loc>
-         <lastmod>2026-12-03</lastmod>
-    </url>
-    <url>
-         <loc>https://include-dcc.github.io/common-access-model/elements/sequencing_center_id/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>

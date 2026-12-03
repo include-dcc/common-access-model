@@ -338,8 +338,6 @@
 
 
 
-      TranscriptomicsAssay : experiment_date
-
       TranscriptomicsAssay : experiment_strategy
 
 
@@ -451,17 +449,6 @@
 
 
 
-      TranscriptomicsAssay : sequencing_center_id
-
-
-
-
-
-        TranscriptomicsAssay --&gt; "0..1" EnumSequencingCenter : sequencing_center_id
-        click EnumSequencingCenter href "../EnumSequencingCenter/"
-
-
-
       TranscriptomicsAssay : sequencing_mode
 
 
@@ -540,21 +527,9 @@
 <td>direct</td>
 </tr>
 <tr>
-<td><a href="../sequencing_center_id/">sequencing_center_id</a></td>
-<td>0..1 <br/> <a href="../EnumSequencingCenter/">EnumSequencingCenter</a></td>
-<td>The unique identifier for the sequencing center that performed the assay</td>
-<td><a href="../SequencingAssay/">SequencingAssay</a></td>
-</tr>
-<tr>
 <td><a href="../library_name/">library_name</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
 <td>The name of the sequencing library</td>
-<td><a href="../SequencingAssay/">SequencingAssay</a></td>
-</tr>
-<tr>
-<td><a href="../experiment_date/">experiment_date</a></td>
-<td>0..1 <br/> <a href="../Date/">Date</a></td>
-<td>The date the sequencing experiment was performed</td>
 <td><a href="../SequencingAssay/">SequencingAssay</a></td>
 </tr>
 <tr>
@@ -781,17 +756,6 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TranscriptomicsAssay</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EnumLibrarySelection</span>
-<span class="w">  </span><span class="nt">sequencing_center_id</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sequencing_center_id</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The unique identifier for the sequencing center that performed the</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assay.</span>
-<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sequencing Center ID</span>
-<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://includedcc.org/common-access-model</span>
-<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TranscriptomicsAssay</span>
-<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SequencingAssay</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EnumSequencingCenter</span>
 <span class="w">  </span><span class="nt">library_name</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">library_name</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The name of the sequencing library.</span>
@@ -802,16 +766,6 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SequencingAssay</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
-<span class="w">  </span><span class="nt">experiment_date</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">experiment_date</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The date the sequencing experiment was performed.</span>
-<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Experiment Date</span>
-<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://includedcc.org/common-access-model</span>
-<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TranscriptomicsAssay</span>
-<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SequencingAssay</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">date</span>
 <span class="w">  </span><span class="nt">experiment_strategy</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">experiment_strategy</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The sequencing strategy used.</span>
