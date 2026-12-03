@@ -5,10 +5,20 @@ enums:
   EnumSequencingMode:
     title: Sequencing Mode
     reachable_from:
-      source_ontology: camo
+      source_ontology: https://github.com/include-dcc/camo/releases/download/v2026-12-03/camo.owl
       source_nodes:
         - CAMO:0000029
       include_self: false
       is_direct: false
       relationship_types:
         - rdfs:subClassOf
+    permissible_values:
+      CAMO:0000030:
+        title: Circular Consensus Sequencing (CCS)
+        description: Multi-pass reads of libraries with shorter DNA inserts (10kb-30kb).
+        meaning: CAMO:0000030
+      CAMO:0000031:
+        title: Continuous Long Reads Sequencing (CLR)
+        description: Typically single-pass reads of libraries with long DNA inserts
+          (>30kb in length).
+        meaning: CAMO:0000031

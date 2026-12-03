@@ -1,3 +1,4 @@
+---
 id: https://includedcc.org/common-access-model/EnumDataSourceType
 name: EnumDataSourceType
 enums:
@@ -5,32 +6,33 @@ enums:
     title: Data Source Type
     description: Approaches to ascertain information about a participant.
     reachable_from:
-      source_ontology: camo
+      source_ontology: https://github.com/include-dcc/camo/releases/download/v2026-12-03/camo.owl
       source_nodes:
         - CAMO:0000009
-      include_self: true
+      include_self: false
       is_direct: false
       relationship_types:
         - rdfs:subClassOf
     permissible_values:
-      CAMO:0000014:
-        title: Electronic Health Record
-        description: Data obtained directly from an Electronic Health Record.
-        aliases:
-          - medical_record
+      CAMO:0000012:
+        title: Interview
+        description: Data obtained directly by research staff examining the participant.
+        meaning: CAMO:0000012
+      CAMO:0000013:
+        title: Physical Examination
+        description: Data obtained by research staff interviewing participants, representatives,
+          or others.
+        meaning: CAMO:0000013
       CAMO:0000010:
         title: Survey
-        description: Data obtained from a survey or questionnaire given to a participant or their representative.
-        aliases:
-          - participant_or_caregiver_report
+        description: Data obtained from a survey or questionnaire given to a participant
+          or their representative.
+        meaning: CAMO:0000010
       CAMO:0000011:
         title: Research Assessment
         description: Data obtained by research staff for the study.
-        aliases:
-          - investigator_assessment
-      CAMO:0000012:
-        title: Interview
-        description: Data obtained by research staff interviewing participants, representatives, or others.
-      CAMO:0000013:
-        title: Physical Examination
-        description: Data obtained directly by research staff examining the participant.
+        meaning: CAMO:0000011
+      CAMO:0000014:
+        title: Electronic Health Record
+        description: Data obtained directly from an Electronic Health Record.
+        meaning: CAMO:0000014
