@@ -38,10 +38,10 @@ imports:
 - enums/EnumVitalStatus
 - enums/EnumAnalyteType
 - enums/EnumLibraryStrand
-- enums/EnumLibraryPrep
 - enums/EnumLibrarySelection
 - enums/EnumSequencingInstrument
 - enums/EnumSequencingCenter
+- enums/EnumSequencingMode
 - enums/EnumSequencingPlatform
 - enums/EnumSequencingStrategy
 - enums/EnumReadGroupQualityScale
@@ -124,10 +124,10 @@ types:
     from_schema: https://includedcc.org/common-access-model
     base: str
     uri: xsd:string
-  pnGlobalID:
-    name: pnGlobalID
-    definition_uri: https://includedcc.org/common-access-model/PnGlobalID
-    description: Dewrangle pn global ID. For FHIR Person Resources.
+  onGlobalID:
+    name: onGlobalID
+    definition_uri: https://includedcc.org/common-access-model/OnGlobalID
+    description: Dewrangle on global ID. For FHIR Person Resources.
     from_schema: https://includedcc.org/common-access-model
     base: str
     uri: xsd:string
@@ -12421,45 +12421,45 @@ enums:
     description: Individuals or organizations making assertions.
     from_schema: https://includedcc.org/common-access-model/EnumAsserterType
     permissible_values:
-      CAMO:0000016:
-        text: CAMO:0000016
-        description: Assertion made by research staff.
-        title: Research Staff Asserted
-        aliases:
-        - investigator_assessment
       CAMO:0000017:
         text: CAMO:0000017
         description: Assertion documented by a healthcare system or provider.
+        meaning: CAMO:0000017
         title: Healthcare Asserted
-        aliases:
-        - medical_record
+      CAMO:0000019:
+        text: CAMO:0000019
+        description: Assertion made by a study participant.
+        meaning: CAMO:0000019
+        title: Participant Asserted
+      CAMO:0000016:
+        text: CAMO:0000016
+        description: Assertion made by research staff.
+        meaning: CAMO:0000016
+        title: Research Staff Asserted
+      CAMO:0000020:
+        text: CAMO:0000020
+        description: Assertion made by a study participant's representative or representatives.
+        meaning: CAMO:0000020
+        title: Representative Asserted
       CAMO:0000018:
         text: CAMO:0000018
         description: Assertion made by a study participant, their representative,
           or some combination.
+        meaning: CAMO:0000018
         title: Participant or Representative Asserted
-        aliases:
-        - participant_or_caregiver_report
-      CAMO:0000019:
-        text: CAMO:0000019
-        description: Assertion made by a study participant.
-        title: Participant Asserted
-      CAMO:0000020:
-        text: CAMO:0000020
-        description: Assertion made by a study participant's representative or representatives.
-        title: Representative Asserted
       CAMO:0000021:
         text: CAMO:0000021
         description: Assertion made by a study participant's caregiver or caregivers.
+        meaning: CAMO:0000021
         title: Caregiver Asserted
     reachable_from:
-      source_ontology: camo
+      source_ontology: https://github.com/include-dcc/camo/releases/download/v2026-12-03/camo.owl
       source_nodes:
       - CAMO:0000015
       relationship_types:
       - rdfs:subClassOf
       is_direct: false
-      include_self: true
+      include_self: false
   EnumAvailabilityStatus:
     name: EnumAvailabilityStatus
     definition_uri: https://includedcc.org/common-access-model/EnumAvailabilityStatus/EnumAvailabilityStatus
@@ -14341,42 +14341,41 @@ enums:
     title: Data Source Type
     from_schema: https://includedcc.org/common-access-model/EnumDataSourceType
     permissible_values:
-      CAMO:0000014:
-        text: CAMO:0000014
-        description: Data obtained directly from an Electronic Health Record.
-        title: Electronic Health Record
-        aliases:
-        - medical_record
+      CAMO:0000012:
+        text: CAMO:0000012
+        description: Data obtained directly by research staff examining the participant.
+        meaning: CAMO:0000012
+        title: Interview
+      CAMO:0000013:
+        text: CAMO:0000013
+        description: Data obtained by research staff interviewing participants, representatives,
+          or others.
+        meaning: CAMO:0000013
+        title: Physical Examination
       CAMO:0000010:
         text: CAMO:0000010
         description: Data obtained from a survey or questionnaire given to a participant
           or their representative.
+        meaning: CAMO:0000010
         title: Survey
-        aliases:
-        - participant_or_caregiver_report
       CAMO:0000011:
         text: CAMO:0000011
         description: Data obtained by research staff for the study.
+        meaning: CAMO:0000011
         title: Research Assessment
-        aliases:
-        - investigator_assessment
-      CAMO:0000012:
-        text: CAMO:0000012
-        description: Data obtained by research staff interviewing participants, representatives,
-          or others.
-        title: Interview
-      CAMO:0000013:
-        text: CAMO:0000013
-        description: Data obtained directly by research staff examining the participant.
-        title: Physical Examination
+      CAMO:0000014:
+        text: CAMO:0000014
+        description: Data obtained directly from an Electronic Health Record.
+        meaning: CAMO:0000014
+        title: Electronic Health Record
     reachable_from:
-      source_ontology: camo
+      source_ontology: https://github.com/include-dcc/camo/releases/download/v2026-12-03/camo.owl
       source_nodes:
       - CAMO:0000009
       relationship_types:
       - rdfs:subClassOf
       is_direct: false
-      include_self: true
+      include_self: false
   EnumDataUseModifier:
     name: EnumDataUseModifier
     definition_uri: https://includedcc.org/common-access-model/EnumDataUseModifier/EnumDataUseModifier
@@ -23875,55 +23874,49 @@ enums:
     description: Enumerations describing research family type
     from_schema: https://includedcc.org/common-access-model/EnumFamilyType
     permissible_values:
-      CAMO:0000002:
-        text: CAMO:0000002
-        description: This family study includes at a minimum one parent and one child.
-        title: Parent(s) and Child(ren)
-      CAMO:0000003:
-        text: CAMO:0000003
-        description: This family study includes at a minimum one parent and one affected
-          child.
-        title: Duo
-        aliases:
-        - duo
-      CAMO:0000004:
-        text: CAMO:0000004
-        description: This family study includes at a minimum two parents of one affected
-          child.
-        title: Trio
-        aliases:
-        - trio
+      CAMO:0000006:
+        text: CAMO:0000006
+        meaning: CAMO:0000006
+        title: Case Only
+      CAMO:0000007:
+        text: CAMO:0000007
+        meaning: CAMO:0000007
+        title: Proband Only
       CAMO:0000005:
         text: CAMO:0000005
         description: This family study includes at a minimum two parents of one affected
           child and at least one other child.
+        meaning: CAMO:0000005
         title: Trio+
-        aliases:
-        - trio_plus
-      CAMO:0000006:
-        text: CAMO:0000006
-        description: This family study includes only one or more cases.
-        title: Case Only
-      CAMO:0000007:
-        text: CAMO:0000007
-        description: This family study includes only one or more probands.
-        title: Proband Only
-        aliases:
-        - proband_only
+      CAMO:0000003:
+        text: CAMO:0000003
+        description: This family study includes at a minimum one parent and one affected
+          child.
+        meaning: CAMO:0000003
+        title: Duo
+      CAMO:0000004:
+        text: CAMO:0000004
+        description: This family study includes at a minimum two parents of one affected
+          child.
+        meaning: CAMO:0000004
+        title: Trio
       CAMO:0000008:
         text: CAMO:0000008
-        description: This family study includes only one or more controls.
+        meaning: CAMO:0000008
         title: Control Only
-        aliases:
-        - control_only
+      CAMO:0000002:
+        text: CAMO:0000002
+        description: This family study includes at a minimum one parent and one child.
+        meaning: CAMO:0000002
+        title: Parent(s) and Child(ren)
     reachable_from:
-      source_ontology: camo
+      source_ontology: https://github.com/include-dcc/camo/releases/download/v2026-12-03/camo.owl
       source_nodes:
       - CAMO:0000001
       relationship_types:
       - rdfs:subClassOf
       is_direct: false
-      include_self: true
+      include_self: false
   EnumFileHashType:
     name: EnumFileHashType
     definition_uri: https://includedcc.org/common-access-model/EnumFileHashType/EnumFileHashType
@@ -23932,43 +23925,31 @@ enums:
     permissible_values:
       MS:1000568:
         text: MS:1000568
-        description: MD5 (Message-Digest algorithm 5) is a (now deprecated) cryptographic
-          hash function with a 128-bit hash value used to check the integrity of files.
+        meaning: MS:1000568
         title: MD5
-        aliases:
-        - md5
+      MS:1000569:
+        text: MS:1000569
+        meaning: MS:1000569
+        title: SHA-1
       CAMO:0000022:
         text: CAMO:0000022
         description: The entity tag is a hash of the object. The ETag reflects changes
           only to the contents of an object, not its metadata. The ETag may or may
           not be an MD5 digest of the object data.
+        meaning: CAMO:0000022
         title: ETag
-        aliases:
-        - etag
-      MS:1000569:
-        text: MS:1000569
-        description: SHA-1 (Secure Hash Algorithm-1) is a cryptographic hash function
-          designed by the National Security Agency (NSA). It is also used to verify
-          file integrity. Since 2011 it has been deprecated by the NIST as a U. S.
-          government standard.
-        title: SHA-1
-        aliases:
-        - sha1
       MS:1003151:
         text: MS:1003151
-        description: SHA-256 (member of Secure Hash Algorithm-2 family) is a cryptographic
-          hash function designed by the National Security Agency (NSA) and published
-          by the NIST as a U. S. government standard. It is also used to verify file
-          integrity.
+        meaning: MS:1003151
         title: SHA-256
     reachable_from:
-      source_ontology: camo
+      source_ontology: https://github.com/include-dcc/camo/releases/download/v2026-12-03/camo.owl
       source_nodes:
       - MS:1000561
       relationship_types:
       - rdfs:subClassOf
       is_direct: false
-      include_self: true
+      include_self: false
   EnumLaterality:
     name: EnumLaterality
     definition_uri: https://includedcc.org/common-access-model/EnumLaterality/EnumLaterality
@@ -28426,40 +28407,35 @@ enums:
       CAMO:0000024:
         text: CAMO:0000024
         description: Study participant with consent, assent, or waiver of consent.
+        meaning: CAMO:0000024
         title: Participant
-        aliases:
-        - participant
+      CAMO:0000028:
+        text: CAMO:0000028
+        description: A group of entities or things being assessed as a whole.
+        meaning: CAMO:0000028
+        title: Group
       CAMO:0000025:
         text: CAMO:0000025
         description: An individual not directly participating in a study, eg, the
           subject of a reported family history.
+        meaning: CAMO:0000025
         title: Non-Participant
-        aliases:
-        - non_participant
       CAMO:0000026:
         text: CAMO:0000026
+        meaning: CAMO:0000026
         title: Cell Line
-        aliases:
-        - cell_line
       CAMO:0000027:
         text: CAMO:0000027
+        meaning: CAMO:0000027
         title: Animal Model
-        aliases:
-        - animal_model
-      CAMO:0000028:
-        text: CAMO:0000028
-        description: A group of entities or things being assessed as a whole.
-        title: Group
-        aliases:
-        - group
     reachable_from:
-      source_ontology: camo
+      source_ontology: https://github.com/include-dcc/camo/releases/download/v2026-12-03/camo.owl
       source_nodes:
       - CAMO:0000023
       relationship_types:
       - rdfs:subClassOf
       is_direct: false
-      include_self: true
+      include_self: false
   EnumUnknown:
     name: EnumUnknown
     definition_uri: https://includedcc.org/common-access-model/EnumUnknown/EnumUnknown
@@ -28543,36 +28519,6 @@ enums:
           (or in case of single end reads, the only read) is from the transcript strand.
         meaning: NCIT:C150426
         title: Second-strand Library Sequencing
-  EnumLibraryPrep:
-    name: EnumLibraryPrep
-    definition_uri: https://includedcc.org/common-access-model/EnumLibraryPrep/EnumLibraryPrep
-    from_schema: https://includedcc.org/common-access-model/EnumLibraryPrep
-    permissible_values:
-      OBI:0000848:
-        text: OBI:0000848
-        description: A RNA extraction process typically involving the use of poly
-          dT oligomers in which the desired output material is polyA RNA.
-        meaning: OBI:0000848
-        title: polyA RNA extraction
-      OBI:0000855:
-        text: OBI:0000855
-        description: A RNA extraction process in which total cellular and organelle
-          RNA are extracted.
-        meaning: OBI:0000855
-        title: total RNA depletion
-      NCIT:C163988:
-        text: NCIT:C163988
-        description: A genomic library where the sample has been subjected to enrichment
-          via binding to immobilized poly-T oligonucleotides, which will preferentially
-          isolate polyadenylated (poly-A) RNAs.
-        meaning: NCIT:C163988
-        title: Poly-A Enriched Genomic Library
-      NCIT:C124261:
-        text: NCIT:C124261
-        description: A procedure that can determine the nucleotide sequence for all
-          of the RNA transcripts in an individual.
-        meaning: NCIT:C124261
-        title: Whole Transcriptome Sequencing
   EnumLibrarySelection:
     name: EnumLibrarySelection
     definition_uri: https://includedcc.org/common-access-model/EnumLibrarySelection/EnumLibrarySelection
@@ -28644,64 +28590,12 @@ enums:
     title: Sequencing Instrument
     from_schema: https://includedcc.org/common-access-model/EnumSequencingInstrument
     permissible_values:
-      OBI:0002001:
-        text: OBI:0002001
-        description: A DNA sequencer which is manufactured by the Illumina corporation,
-          with two flow cells and a throughput of up to 55 Gb per day. Built upon
-          sequencing by synthesis technology, the machine is optimized for generation
-          of data for multiple samples in a single run.
-        meaning: OBI:0002001
-        title: Illumina HiSeq 2000
-      OBI:0002002:
-        text: OBI:0002002
-        description: A DNA sequencer which is manufactured by the Illumina corporation,
-          with two flow cells and a throughput of up to 160 Gb per day. Built upon
-          sequencing by synthesis technology, the machine is optimized for generation
-          of data for batching multiple samples or rapid results on a few samples.
-        meaning: OBI:0002002
-        title: Illumina HiSeq 2500
-      OBI:0002022:
-        text: OBI:0002022
-        description: A DNA sequencer which is manufactured by the Illumina corporation,
-          with a single flow cell and a throughput of up to 35 Gb per day. It supports
-          sequencing of single, long or short insert paired end clone libraries relying
-          on sequencing by synthesis technology.
-        meaning: OBI:0002022
-        title: Illumina HiSeq 1000
-      OBI:0002048:
-        text: OBI:0002048
-        description: A DNA sequencer manufactured by Illumina corporation, with a
-          single flow cell and a throughput of more than 200 Gb per day.
-        meaning: OBI:0002048
-        title: Illumina HiSeq 3000
-      OBI:0002049:
-        text: OBI:0002049
-        description: A DNA sequencer manufactured by Illumina corporation, with two
-          flow cell and a throughput of more than 400 Gb per day.
-        meaning: OBI:0002049
-        title: Illumina HiSeq 4000
       OBI:0002129:
         text: OBI:0002129
         description: A DNA sequencer that consists of a set of 10 HiSeq X Sequencing
           Systems.
         meaning: OBI:0002129
         title: Illumina HiSeq X Ten
-      OBI:0003386:
-        text: OBI:0003386
-        description: A DNA sequencer which is manufactured by the Illumina corporation,
-          with a single flow cell. Built upon sequencing by synthesis technology,
-          the machine employs dual surface imaging and offers two high-output options
-          and one rapid-run option.
-        meaning: OBI:0003386
-        title: Illumina HiSeq 1500
-    reachable_from:
-      source_ontology: bioregistry:obi
-      source_nodes:
-      - OBI:0003683
-      relationship_types:
-      - rdfs:subClassOf
-      is_direct: false
-      include_self: false
   EnumSequencingCenter:
     name: EnumSequencingCenter
     definition_uri: https://w3id.org/carrollaboratory/kf-access-model/EnumSequencingCenter/EnumSequencingCenter
@@ -28814,6 +28708,31 @@ enums:
       SC_8JXH42X1:
         text: SC_8JXH42X1
         title: Fred Hutchinson Cancer Research Center
+  EnumSequencingMode:
+    name: EnumSequencingMode
+    definition_uri: https://includedcc.org/common-access-model/EnumSequencingMode/EnumSequencingMode
+    title: Sequencing Mode
+    from_schema: https://includedcc.org/common-access-model/EnumSequencingMode
+    permissible_values:
+      CAMO:0000030:
+        text: CAMO:0000030
+        description: Multi-pass reads of libraries with shorter DNA inserts (10kb-30kb).
+        meaning: CAMO:0000030
+        title: Circular Consensus Sequencing (CCS)
+      CAMO:0000031:
+        text: CAMO:0000031
+        description: Typically single-pass reads of libraries with long DNA inserts
+          (>30kb in length).
+        meaning: CAMO:0000031
+        title: Continuous Long Reads Sequencing (CLR)
+    reachable_from:
+      source_ontology: https://github.com/include-dcc/camo/releases/download/v2026-12-03/camo.owl
+      source_nodes:
+      - CAMO:0000029
+      relationship_types:
+      - rdfs:subClassOf
+      is_direct: false
+      include_self: false
   EnumSequencingPlatform:
     name: EnumSequencingPlatform
     definition_uri: https://includedcc.org/common-access-model/EnumSequencingPlatform/EnumSequencingPlatform
@@ -28890,12 +28809,6 @@ enums:
           in a sample containing ribonucleic acid (RNA).
         meaning: NCIT:C192768
         title: RNA Sequence Analysis
-      NCIT:C129432:
-        text: NCIT:C129432
-        description: A procedure that can determine the RNA sequences for all or part
-          of the poly-A tail-containing messenger RNA transcripts in an individual.
-        meaning: NCIT:C129432
-        title: mRNA Sequencing
       NCIT:C156057:
         text: NCIT:C156057
         description: A next-generation or massively parallel high-throughput DNA sequencing-based
@@ -28910,21 +28823,6 @@ enums:
           from a single cell.
         meaning: NCIT:C171152
         title: Single Cell RNA Sequencing
-      NCIT:C165600:
-        text: NCIT:C165600
-        description: An application of next-generation targeted sequencing where tumor-specific
-          genes are selected for sequencing. Using next-generation techniques, chosen
-          sequences can be sequenced to high depths that facilitate the identification
-          of variants that are present at low allele frequencies.
-        meaning: NCIT:C165600
-        title: Tumor Panel Sequencing
-      NCIT:C173599:
-        text: NCIT:C173599
-        description: An application of next-generation targeted sequencing where a
-          disease-specific group of genes or loci are assayed for sequence alterations
-          as a screening procedure for the disease.
-        meaning: NCIT:C173599
-        title: Disease Panel Gene Sequencing
       NCIT:C198412:
         text: NCIT:C198412
         description: An application of next-generation targeted sequencing where the
@@ -28932,13 +28830,6 @@ enums:
           genes or loci of interest.
         meaning: NCIT:C198412
         title: Multi-gene Panel Sequencing
-      NCIT:C204828:
-        text: NCIT:C204828
-        description: A method to enrich and sequence genomic regions of interest.
-          Sequences are selected by oligonucleotides that are used to pull-down complementary
-          DNA through hybridization.
-        meaning: NCIT:C204828
-        title: Targeted Capture Sequencing
       NCIT:C158253:
         text: NCIT:C158253
         description: A DNA sequencing technique in which selected regions of an individual's
@@ -28951,31 +28842,14 @@ enums:
           which select portions of the transcriptome are selected for sequencing.
         meaning: NCIT:C158252
         title: Targeted Transcriptome Sequencing
-      NCIT:C204820:
-        text: NCIT:C204820
-        description: A strategy to obtain DNA sequences from (all) methylated sites.
-          Genomic DNA is randomly fragmented with ultrasonication and then methylated
-          fragments are captured by a protein with high affinity for double-stranded
-          DNA harboring methylated CpGs; non-methylated DNA fragments are washed away.
-          The methylation-enriched fraction is then barcode tagged and sequenced.
-        meaning: NCIT:C204820
-        title: Methyl-binding Domain Sequencing
-      NCIT:C204821:
-        text: NCIT:C204821
-        description: A strategy to obtain DNA sequences from methylated sites. Genomic
-          DNA is randomly sheared by sonication and immunoprecipitated with a monoclonal
-          antibody that specifically recognizes 5-methylcytidine. The DNA fragments
-          are then isolated and sequenced.
-        meaning: NCIT:C204821
-        title: Methylated DNA Immunoprecipitation Sequencing
-      NCIT:C204822:
-        text: NCIT:C204822
-        description: A method to study DNA methylation. Genomic DNA is separately
-          digested with different methylation sensitive restriction enzymes and the
-          fragments are used to generate a library. Deep sequencing of the library
-          allows for accurate detection of methylation sites in the genome.
-        meaning: NCIT:C204822
-        title: Methylation-Sensitive Restriction Enzyme Sequencing
+      NCIT:C165222:
+        text: NCIT:C165222
+        description: The use of a high-throughput microarray where all of the known
+          CpG islands either in a single specimen or all of the known promoter sequences
+          of a specimen or a population group are coupled to beads or microwells to
+          determine which are methylated
+        meaning: NCIT:C165222
+        title: DNA Methylation Array
       NCIT:C20085:
         text: NCIT:C20085
         description: The global analysis of cellular proteins. Proteomics uses a combination
@@ -28993,11 +28867,6 @@ enums:
           molecule as it passes through a nanopore, driven by electrophoresis.
         meaning: NCIT:C146818
         title: Oxford Nanopore Sequencing
-      NCIT:C223895:
-        text: NCIT:C223895
-        description: The sequencing of long, continuous DNA fragments.
-        meaning: NCIT:C223895
-        title: Long Read Sequencing
   EnumReadGroupQualityScale:
     name: EnumReadGroupQualityScale
     definition_uri: https://includedcc.org/common-access-model/EnumReadGroupQualityScale/EnumReadGroupQualityScale
@@ -29006,30 +28875,30 @@ enums:
     title: Read Group Quality Scale
     from_schema: https://includedcc.org/common-access-model/EnumReadGroupQualityScale
     permissible_values:
-      ILLUMINA_1:3:
-        text: ILLUMINA_1:3
+      valuesets:ILLUMINA_1_3:
+        text: valuesets:ILLUMINA_1_3
         description: Illumina 1.3+ (PHRED+64, ASCII offset 64)
-        meaning: ILLUMINA_1:3
+        meaning: valuesets:ILLUMINA_1_3
         title: ILLUMINA_1_3
-      ILLUMINA_1:5:
-        text: ILLUMINA_1:5
+      valuesets:ILLUMINA_1_5:
+        text: valuesets:ILLUMINA_1_5
         description: Illumina 1.5+ (PHRED+64, special handling for 0-2)
-        meaning: ILLUMINA_1:5
+        meaning: valuesets:ILLUMINA_1_5
         title: ILLUMINA_1_5
-      ILLUMINA_1:8:
-        text: ILLUMINA_1:8
+      valuesets:ILLUMINA_1_8:
+        text: valuesets:ILLUMINA_1_8
         description: Illumina 1.8+ (PHRED+33, modern standard)
-        meaning: ILLUMINA_1:8
+        meaning: valuesets:ILLUMINA_1_8
         title: ILLUMINA_1_8
       SANGER:
         text: SANGER
         description: Sanger/Phred+33 (PHRED scores, ASCII offset 33)
-        meaning: SANGER
+        meaning: valuesets:SANGER
         title: SANGER
       SOLEXA:
         text: SOLEXA
         description: Solexa+64 (Solexa scores, ASCII offset 64)
-        meaning: SOLEXA
+        meaning: valuesets:SOLEXA
         title: SOLEXA
     reachable_from:
       source_ontology: linkml:valuesets
@@ -30735,7 +30604,7 @@ slots:
     name: workflow_endpoint
     definition_uri: https://includedcc.org/common-access-model/workflow_endpoint
     description: The endpoint of the workflow that produced this file. (Kids First
-      Dataservice field - worflow_endpoint)
+      Dataservice field - workflow_endpoint)
     title: Workflow Endpoint
     from_schema: https://includedcc.org/common-access-model
     slot_uri: cam:workflow_endpoint
@@ -30747,7 +30616,7 @@ slots:
     name: workflow_type
     definition_uri: https://includedcc.org/common-access-model/workflow_type
     description: 'The type of workflow that produced this file. (Kids First Dataservice
-      field: worflow_type)'
+      field: workflow_type)'
     title: Workflow Type
     from_schema: https://includedcc.org/common-access-model
     slot_uri: cam:workflow_type
@@ -30759,7 +30628,7 @@ slots:
     name: workflow_tool
     definition_uri: https://includedcc.org/common-access-model/workflow_tool
     description: 'The tool used by the workflow that produced this file. (Kids First
-      Dataservice field: worflow_tool)'
+      Dataservice field: workflow_tool)'
     title: Workflow Tool
     from_schema: https://includedcc.org/common-access-model
     slot_uri: cam:workflow_tool
@@ -30855,17 +30724,6 @@ slots:
     domain_of:
     - TranscriptomicsAssay
     range: EnumLibraryStrand
-  library_prep:
-    name: library_prep
-    definition_uri: https://includedcc.org/common-access-model/library_prep
-    description: The library preparation method used.
-    title: Library Prep
-    from_schema: https://includedcc.org/common-access-model
-    slot_uri: cam:library_prep
-    owner: TranscriptomicsAssay
-    domain_of:
-    - TranscriptomicsAssay
-    range: EnumLibraryPrep
   library_selection:
     name: library_selection
     definition_uri: https://includedcc.org/common-access-model/library_selection
@@ -31007,6 +30865,17 @@ slots:
     domain_of:
     - SequencingAssay
     range: string
+  sequencing_mode:
+    name: sequencing_mode
+    definition_uri: https://includedcc.org/common-access-model/sequencing_mode
+    description: The sequencing library mode used, e.g., CCS or CLR.
+    title: Sequencing Mode
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:sequencing_mode
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: EnumSequencingMode
   Record_access_policy_id:
     name: Record_access_policy_id
     definition_uri: https://includedcc.org/common-access-model/access_policy_id
@@ -31213,7 +31082,7 @@ slots:
     - Person
     is_usage_slot: true
     usage_slot_name: person_id
-    range: pnGlobalID
+    range: onGlobalID
     required: true
     multivalued: false
   Person_subject_id:
@@ -32057,7 +31926,7 @@ classes:
       person_id:
         name: person_id
         identifier: true
-        range: pnGlobalID
+        range: onGlobalID
         required: true
       subject_id:
         name: subject_id
@@ -32564,6 +32433,7 @@ classes:
     - workflow_endpoint
     - flow_cell
     - lane_number
+    - sequencing_mode
     class_uri: cam:SequencingAssay
   GenomicsAssay:
     name: GenomicsAssay
@@ -32602,6 +32472,7 @@ classes:
     - workflow_endpoint
     - flow_cell
     - lane_number
+    - sequencing_mode
     - max_insert_size
     - mean_insert_size
     - mean_depth
@@ -32644,8 +32515,8 @@ classes:
     - workflow_endpoint
     - flow_cell
     - lane_number
+    - sequencing_mode
     - library_strand
-    - library_prep
     - library_selection
     class_uri: cam:TranscriptomicsAssay
   Dataset:
@@ -32681,7 +32552,7 @@ classes:
     class_uri: cam:Dataset
 metamodel_version: 1.11.0
 source_file: common_access_model.yaml
-source_file_date: '2026-11-05T18:29:34'
-source_file_size: 45754
-generation_date: '2026-11-05T18:29:46'
+source_file_date: '2026-12-03T15:46:36'
+source_file_size: 45747
+generation_date: '2026-12-03T15:46:46'
 

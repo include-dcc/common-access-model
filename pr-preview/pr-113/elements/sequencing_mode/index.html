@@ -8,7 +8,7 @@
       
       
       
-        <link rel="canonical" href="https://include-dcc.github.io/common-access-model/elements/EnumLibraryPrep/">
+        <link rel="canonical" href="https://include-dcc.github.io/common-access-model/elements/sequencing_mode/">
       
       
       
@@ -21,7 +21,7 @@
     
     
       
-        <title>Enum: EnumLibraryPrep - common-access-model</title>
+        <title>Slot: Sequencing Mode (sequencing_mode) - common-access-model</title>
       
     
     
@@ -84,7 +84,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#enum-enumlibraryprep" class="md-skip">
+        <a href="#slot-sequencing-mode-sequencing_mode" class="md-skip">
           Skip to content
         </a>
       
@@ -126,7 +126,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Enum: EnumLibraryPrep
+              Slot: Sequencing Mode (sequencing_mode)
             
           </span>
         </div>
@@ -402,10 +402,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#permissible-values" class="md-nav__link">
+  <a href="#applicable-classes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Permissible Values
+        Applicable Classes
       
     </span>
   </a>
@@ -413,13 +413,41 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#slots" class="md-nav__link">
+  <a href="#properties" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Slots
+        Properties
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Properties">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#type-and-range" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Type and Range
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cardinality-and-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cardinality and Requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -448,6 +476,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mappings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mappings
+      
+    </span>
+  </a>
   
 </li>
       
@@ -483,58 +522,70 @@
   
 
 
-<h1 id="enum-enumlibraryprep">Enum: EnumLibraryPrep</h1>
+<h1 id="slot-sequencing-mode-sequencing_mode">Slot: Sequencing Mode (sequencing_mode)</h1>
+<p><em>The sequencing library mode used, e.g., CCS or CLR.</em></p>
 <div>
-<p>URI: <a href="https://includedcc.org/common-access-model/EnumLibraryPrep">cam:EnumLibraryPrep</a></p>
-<h2 id="permissible-values">Permissible Values</h2>
-<table>
-<thead>
-<tr>
-<th>Value</th>
-<th>Meaning</th>
-<th>Description</th>
-<th>Additional Info</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>OBI:0000848</td>
-<td>OBI:0000848</td>
-<td>A RNA extraction process typically involving the use of poly dT oligomers in ...</td>
-<td>Title: polyA RNA extraction<br></td>
-</tr>
-<tr>
-<td>OBI:0000855</td>
-<td>OBI:0000855</td>
-<td>A RNA extraction process in which total cellular and organelle RNA are extrac...</td>
-<td>Title: total RNA depletion<br></td>
-</tr>
-<tr>
-<td>NCIT:C163988</td>
-<td>NCIT:C163988</td>
-<td>A genomic library where the sample has been subjected to enrichment via bindi...</td>
-<td>Title: Poly-A Enriched Genomic Library<br></td>
-</tr>
-<tr>
-<td>NCIT:C124261</td>
-<td>NCIT:C124261</td>
-<td>A procedure that can determine the nucleotide sequence for all of the RNA tra...</td>
-<td>Title: Whole Transcriptome Sequencing<br></td>
-</tr>
-</tbody>
-</table>
-<h2 id="slots">Slots</h2>
+<p>URI: <a href="https://includedcc.org/common-access-model/sequencing_mode">cam:sequencing_mode</a></p>
+<!-- no inheritance hierarchy -->
+<h2 id="applicable-classes">Applicable Classes</h2>
 <table>
 <thead>
 <tr>
 <th>Name</th>
 <th>Description</th>
+<th>Modifies Slot</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a href="../library_prep/">library_prep</a></td>
-<td>The library preparation method used</td>
+<td><a href="../SequencingAssay/">SequencingAssay</a></td>
+<td>A sequencing experiment performed on a Biospecimen</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../GenomicsAssay/">GenomicsAssay</a></td>
+<td>A whole genome or whole exome sequencing experiment performed on a Biospecime...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../TranscriptomicsAssay/">TranscriptomicsAssay</a></td>
+<td>An RNA sequencing experiment performed on a Biospecimen</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<h2 id="properties">Properties</h2>
+<h3 id="type-and-range">Type and Range</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Range</td>
+<td><a href="../EnumSequencingMode/">EnumSequencingMode</a></td>
+</tr>
+<tr>
+<td>Domain Of</td>
+<td><a href="../SequencingAssay/">SequencingAssay</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="cardinality-and-requirements">Cardinality and Requirements</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -543,37 +594,35 @@
 <ul>
 <li>from schema: <a href="https://includedcc.org/common-access-model">https://includedcc.org/common-access-model</a></li>
 </ul>
+<h2 id="mappings">Mappings</h2>
+<table>
+<thead>
+<tr>
+<th>Mapping Type</th>
+<th>Mapped Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>self</td>
+<td>cam:sequencing_mode</td>
+</tr>
+<tr>
+<td>native</td>
+<td>cam:sequencing_mode</td>
+</tr>
+</tbody>
+</table>
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
-<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EnumLibraryPrep</span>
+<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sequencing_mode</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The sequencing library mode used, e.g., CCS or CLR.</span>
+<span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sequencing Mode</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://includedcc.org/common-access-model</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="nt">permissible_values</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">OBI:0000848</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OBI:0000848</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A RNA extraction process typically involving the use of poly dT oligomers</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in which the desired output material is polyA RNA.</span>
-<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OBI:0000848</span>
-<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">polyA RNA extraction</span>
-<span class="w">  </span><span class="nt">OBI:0000855</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OBI:0000855</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A RNA extraction process in which total cellular and organelle RNA</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">are extracted.</span>
-<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OBI:0000855</span>
-<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">total RNA depletion</span>
-<span class="w">  </span><span class="nt">NCIT:C163988</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C163988</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A genomic library where the sample has been subjected to enrichment</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">via binding to immobilized poly-T oligonucleotides, which will preferentially</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">isolate polyadenylated (poly-A) RNAs.</span>
-<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C163988</span>
-<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Poly-A Enriched Genomic Library</span>
-<span class="w">  </span><span class="nt">NCIT:C124261</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C124261</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A procedure that can determine the nucleotide sequence for all of</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the RNA transcripts in an individual.</span>
-<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C124261</span>
-<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Whole Transcriptome Sequencing</span>
+<span class="nt">domain_of</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SequencingAssay</span>
+<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EnumSequencingMode</span>
 </code></pre></div>
 </details>
 </div>

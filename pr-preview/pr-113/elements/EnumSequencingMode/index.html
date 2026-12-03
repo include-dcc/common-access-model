@@ -8,7 +8,7 @@
       
       
       
-        <link rel="canonical" href="https://include-dcc.github.io/common-access-model/elements/PnGlobalID/">
+        <link rel="canonical" href="https://include-dcc.github.io/common-access-model/elements/EnumSequencingMode/">
       
       
       
@@ -21,7 +21,7 @@
     
     
       
-        <title>PnGlobalID - common-access-model</title>
+        <title>Enum: Sequencing Mode (EnumSequencingMode) - common-access-model</title>
       
     
     
@@ -84,7 +84,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#type-properties" class="md-skip">
+        <a href="#enum-sequencing-mode-enumsequencingmode" class="md-skip">
           Skip to content
         </a>
       
@@ -126,7 +126,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              PnGlobalID
+              Enum: Sequencing Mode (EnumSequencingMode)
             
           </span>
         </div>
@@ -392,6 +392,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -400,10 +402,32 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#type-properties" class="md-nav__link">
+  <a href="#enumeration-source" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Type Properties
+        Enumeration Source
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#permissible-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Permissible Values
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#slots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Slots
       
     </span>
   </a>
@@ -439,10 +463,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#mappings" class="md-nav__link">
+  <a href="#linkml-source" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Mappings
+        LinkML Source
       
     </span>
   </a>
@@ -470,31 +494,51 @@
   
 
 
-  <h1>PnGlobalID</h1>
-
-<hr />
-<p>search:
-  boost: 1.0
----# Type: PnGlobalID </p>
-<p><em>Dewrangle pn global ID. For FHIR Person Resources.</em></p>
+<h1 id="enum-sequencing-mode-enumsequencingmode">Enum: Sequencing Mode (EnumSequencingMode)</h1>
 <div>
-<p>URI: <a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a></p>
-<h2 id="type-properties">Type Properties</h2>
+<p>URI: <a href="https://includedcc.org/common-access-model/EnumSequencingMode">cam:EnumSequencingMode</a></p>
+<h2 id="enumeration-source">Enumeration Source</h2>
+<p><strong>Reachable From:</strong>
+- <strong>Source:</strong> NONE
+- <strong>Nodes:</strong> CAMO:0000029
+- <strong>Via:</strong> rdfs:subClassOf</p>
+<h2 id="permissible-values">Permissible Values</h2>
 <table>
 <thead>
 <tr>
-<th>Property</th>
 <th>Value</th>
+<th>Meaning</th>
+<th>Description</th>
+<th>Additional Info</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Base</td>
-<td><code>str</code></td>
+<td>CAMO:0000030</td>
+<td>CAMO:0000030</td>
+<td>Multi-pass reads of libraries with shorter DNA inserts (10kb-30kb)</td>
+<td>Title: Circular Consensus Sequencing (CCS)<br></td>
 </tr>
 <tr>
-<td>Type URI</td>
-<td><a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a></td>
+<td>CAMO:0000031</td>
+<td>CAMO:0000031</td>
+<td>Typically single-pass reads of libraries with long DNA inserts (&gt;30kb in leng...</td>
+<td>Title: Continuous Long Reads Sequencing (CLR)<br></td>
+</tr>
+</tbody>
+</table>
+<h2 id="slots">Slots</h2>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../sequencing_mode/">sequencing_mode</a></td>
+<td>The sequencing library mode used, e</td>
 </tr>
 </tbody>
 </table>
@@ -503,25 +547,34 @@
 <ul>
 <li>from schema: <a href="https://includedcc.org/common-access-model">https://includedcc.org/common-access-model</a></li>
 </ul>
-<h2 id="mappings">Mappings</h2>
-<table>
-<thead>
-<tr>
-<th>Mapping Type</th>
-<th>Mapped Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>self</td>
-<td>xsd:string</td>
-</tr>
-<tr>
-<td>native</td>
-<td>cam:pnGlobalID</td>
-</tr>
-</tbody>
-</table>
+<h2 id="linkml-source">LinkML Source</h2>
+<details>
+<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EnumSequencingMode</span>
+<span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sequencing Mode</span>
+<span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://includedcc.org/common-access-model</span>
+<span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="nt">permissible_values</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">CAMO:0000030</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CAMO:0000030</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Multi-pass reads of libraries with shorter DNA inserts (10kb-30kb).</span>
+<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CAMO:0000030</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Circular Consensus Sequencing (CCS)</span>
+<span class="w">  </span><span class="nt">CAMO:0000031</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CAMO:0000031</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Typically single-pass reads of libraries with long DNA inserts (&gt;30kb</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in length).</span>
+<span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CAMO:0000031</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Continuous Long Reads Sequencing (CLR)</span>
+<span class="nt">reachable_from</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">source_ontology</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://github.com/include-dcc/camo/releases/download/v2026-12-03/camo.owl</span>
+<span class="w">  </span><span class="nt">source_nodes</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CAMO:0000029</span>
+<span class="w">  </span><span class="nt">relationship_types</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rdfs:subClassOf</span>
+<span class="w">  </span><span class="nt">is_direct</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">include_self</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+</code></pre></div>
+</details>
 </div>
 
 
@@ -529,6 +582,9 @@
 
 
 
+
+  
+  
 
 
 

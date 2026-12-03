@@ -385,17 +385,6 @@
 
       TranscriptomicsAssay : library_name
 
-      TranscriptomicsAssay : library_prep
-
-
-
-
-
-        TranscriptomicsAssay --&gt; "0..1" EnumLibraryPrep : library_prep
-        click EnumLibraryPrep href "../EnumLibraryPrep/"
-
-
-
       TranscriptomicsAssay : library_selection
 
 
@@ -473,6 +462,17 @@
 
 
 
+      TranscriptomicsAssay : sequencing_mode
+
+
+
+
+
+        TranscriptomicsAssay --&gt; "0..1" EnumSequencingMode : sequencing_mode
+        click EnumSequencingMode href "../EnumSequencingMode/"
+
+
+
       TranscriptomicsAssay : study_id
 
 
@@ -531,12 +531,6 @@
 <td><a href="../library_strand/">library_strand</a></td>
 <td>0..1 <br/> <a href="../EnumLibraryStrand/">EnumLibraryStrand</a></td>
 <td>The strandedness of the sequencing library</td>
-<td>direct</td>
-</tr>
-<tr>
-<td><a href="../library_prep/">library_prep</a></td>
-<td>0..1 <br/> <a href="../EnumLibraryPrep/">EnumLibraryPrep</a></td>
-<td>The library preparation method used</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -654,6 +648,12 @@
 <td><a href="../SequencingAssay/">SequencingAssay</a></td>
 </tr>
 <tr>
+<td><a href="../sequencing_mode/">sequencing_mode</a></td>
+<td>0..1 <br/> <a href="../EnumSequencingMode/">EnumSequencingMode</a></td>
+<td>The sequencing library mode used, e</td>
+<td><a href="../SequencingAssay/">SequencingAssay</a></td>
+</tr>
+<tr>
 <td><a href="../assay_id/">assay_id</a></td>
 <td>1 <br/> <a href="../DiGlobalID/">DiGlobalID</a></td>
 <td>The unique identifier for the Assay</td>
@@ -750,7 +750,6 @@
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SequencingAssay</span>
 <span class="nt">slots</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">library_strand</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">library_prep</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">library_selection</span>
 </code></pre></div>
 </details>
@@ -772,16 +771,6 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TranscriptomicsAssay</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EnumLibraryStrand</span>
-<span class="w">  </span><span class="nt">library_prep</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">library_prep</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The library preparation method used.</span>
-<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Library Prep</span>
-<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://includedcc.org/common-access-model</span>
-<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TranscriptomicsAssay</span>
-<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TranscriptomicsAssay</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EnumLibraryPrep</span>
 <span class="w">  </span><span class="nt">library_selection</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">library_selection</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The library selection method used.</span>
@@ -917,7 +906,7 @@
 <span class="w">  </span><span class="nt">workflow_type</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">workflow_type</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">type</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">workflow</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">produced</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">file.</span><span class="nv"> </span><span class="s">(Kids</span><span class="nv"> </span><span class="s">First</span><span class="nv"> </span><span class="s">Dataservice</span>
-<span class="w">      </span><span class="s">field:</span><span class="nv"> </span><span class="s">worflow_type)'</span>
+<span class="w">      </span><span class="s">field:</span><span class="nv"> </span><span class="s">workflow_type)'</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Workflow Type</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://includedcc.org/common-access-model</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -928,7 +917,7 @@
 <span class="w">  </span><span class="nt">workflow_tool</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">workflow_tool</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">tool</span><span class="nv"> </span><span class="s">used</span><span class="nv"> </span><span class="s">by</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">workflow</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">produced</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">file.</span><span class="nv"> </span><span class="s">(Kids</span><span class="nv"> </span><span class="s">First</span>
-<span class="w">      </span><span class="s">Dataservice</span><span class="nv"> </span><span class="s">field:</span><span class="nv"> </span><span class="s">worflow_tool)'</span>
+<span class="w">      </span><span class="s">Dataservice</span><span class="nv"> </span><span class="s">field:</span><span class="nv"> </span><span class="s">workflow_tool)'</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Workflow Tool</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://includedcc.org/common-access-model</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -949,7 +938,7 @@
 <span class="w">  </span><span class="nt">workflow_endpoint</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">workflow_endpoint</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The endpoint of the workflow that produced this file. (Kids First</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Dataservice field - worflow_endpoint)</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Dataservice field - workflow_endpoint)</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Workflow Endpoint</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://includedcc.org/common-access-model</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -977,6 +966,16 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SequencingAssay</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">integer</span>
+<span class="w">  </span><span class="nt">sequencing_mode</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sequencing_mode</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The sequencing library mode used, e.g., CCS or CLR.</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sequencing Mode</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://includedcc.org/common-access-model</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TranscriptomicsAssay</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SequencingAssay</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EnumSequencingMode</span>
 <span class="w">  </span><span class="nt">assay_id</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">assay_id</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The unique identifier for the Assay.</span>

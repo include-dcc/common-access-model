@@ -339,6 +339,7 @@ GenomicsAssay {
     EnumReadGroupQualityScale quality_scale  
     EnumReferenceGenome reference_genome  
     EnumSequencingCenter sequencing_center_id  
+    EnumSequencingMode sequencing_mode  
     integer total_reads  
     string workflow_endpoint  
     string workflow_tool  
@@ -357,7 +358,7 @@ Investigator {
     uriorcurieList external_id  
 }
 Person {
-    pnGlobalID person_id  
+    onGlobalID person_id  
     uriorcurieList external_id  
 }
 Publication {
@@ -391,6 +392,7 @@ SequencingAssay {
     EnumReadGroupQualityScale quality_scale  
     EnumReferenceGenome reference_genome  
     EnumSequencingCenter sequencing_center_id  
+    EnumSequencingMode sequencing_mode  
     integer total_reads  
     string workflow_endpoint  
     string workflow_tool  
@@ -446,7 +448,6 @@ Synonym {
     string language  
 }
 TranscriptomicsAssay {
-    EnumLibraryPrep library_prep  
     EnumLibrarySelection library_selection  
     EnumLibraryStrand library_strand  
     string adapter_sequencing  
@@ -466,6 +467,7 @@ TranscriptomicsAssay {
     EnumReadGroupQualityScale quality_scale  
     EnumReferenceGenome reference_genome  
     EnumSequencingCenter sequencing_center_id  
+    EnumSequencingMode sequencing_mode  
     integer total_reads  
     string workflow_endpoint  
     string workflow_tool  

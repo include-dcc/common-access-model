@@ -8,7 +8,7 @@
       
       
       
-        <link rel="canonical" href="https://include-dcc.github.io/common-access-model/elements/library_prep/">
+        <link rel="canonical" href="https://include-dcc.github.io/common-access-model/elements/OnGlobalID/">
       
       
       
@@ -21,7 +21,7 @@
     
     
       
-        <title>Slot: Library Prep (library_prep) - common-access-model</title>
+        <title>OnGlobalID - common-access-model</title>
       
     
     
@@ -84,7 +84,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#slot-library-prep-library_prep" class="md-skip">
+        <a href="#type-properties" class="md-skip">
           Skip to content
         </a>
       
@@ -126,7 +126,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Slot: Library Prep (library_prep)
+              OnGlobalID
             
           </span>
         </div>
@@ -392,8 +392,6 @@
   
   
   
-    
-  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -402,52 +400,13 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#applicable-classes" class="md-nav__link">
+  <a href="#type-properties" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Applicable Classes
+        Type Properties
       
     </span>
   </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#properties" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Properties
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Properties">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#type-and-range" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Type and Range
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#cardinality-and-requirements" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Cardinality and Requirements
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -490,17 +449,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#linkml-source" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        LinkML Source
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -522,30 +470,16 @@
   
 
 
-<h1 id="slot-library-prep-library_prep">Slot: Library Prep (library_prep)</h1>
-<p><em>The library preparation method used.</em></p>
+  <h1>OnGlobalID</h1>
+
+<hr />
+<p>search:
+  boost: 1.0
+---# Type: OnGlobalID </p>
+<p><em>Dewrangle on global ID. For FHIR Person Resources.</em></p>
 <div>
-<p>URI: <a href="https://includedcc.org/common-access-model/library_prep">cam:library_prep</a></p>
-<!-- no inheritance hierarchy -->
-<h2 id="applicable-classes">Applicable Classes</h2>
-<table>
-<thead>
-<tr>
-<th>Name</th>
-<th>Description</th>
-<th>Modifies Slot</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="../TranscriptomicsAssay/">TranscriptomicsAssay</a></td>
-<td>An RNA sequencing experiment performed on a Biospecimen</td>
-<td>no</td>
-</tr>
-</tbody>
-</table>
-<h2 id="properties">Properties</h2>
-<h3 id="type-and-range">Type and Range</h3>
+<p>URI: <a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a></p>
+<h2 id="type-properties">Type Properties</h2>
 <table>
 <thead>
 <tr>
@@ -555,27 +489,12 @@
 </thead>
 <tbody>
 <tr>
-<td>Range</td>
-<td><a href="../EnumLibraryPrep/">EnumLibraryPrep</a></td>
+<td>Base</td>
+<td><code>str</code></td>
 </tr>
 <tr>
-<td>Domain Of</td>
-<td><a href="../TranscriptomicsAssay/">TranscriptomicsAssay</a></td>
-</tr>
-</tbody>
-</table>
-<h3 id="cardinality-and-requirements">Cardinality and Requirements</h3>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td></td>
-<td></td>
+<td>Type URI</td>
+<td><a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a></td>
 </tr>
 </tbody>
 </table>
@@ -595,26 +514,14 @@
 <tbody>
 <tr>
 <td>self</td>
-<td>cam:library_prep</td>
+<td>xsd:string</td>
 </tr>
 <tr>
 <td>native</td>
-<td>cam:library_prep</td>
+<td>cam:onGlobalID</td>
 </tr>
 </tbody>
 </table>
-<h2 id="linkml-source">LinkML Source</h2>
-<details>
-<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">library_prep</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The library preparation method used.</span>
-<span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Library Prep</span>
-<span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://includedcc.org/common-access-model</span>
-<span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="nt">domain_of</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TranscriptomicsAssay</span>
-<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EnumLibraryPrep</span>
-</code></pre></div>
-</details>
 </div>
 
 
@@ -622,9 +529,6 @@
 
 
 
-
-  
-  
 
 
 
