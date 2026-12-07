@@ -1,0 +1,18 @@
+access_policy_id: co-example002
+data_use_accession: DBGAP:phs000744
+data_use_permission: DUO:0000007  # disease specific research
+#`DS-BPEAKD` `BP` for Abnormal Blood Pressure, `EA` for Electrolyte Abnormalities, and `KD` for Kidney Disease
+disease_limitation:
+- 
+  source_code: BPEAKD
+  source_text: Abnormal Blood Pressure
+  concept: snomedct:38936003
+- 
+  source_code: BPEAKD
+  source_text: Electrolyte Abnormalities
+  concept: snomedct:166686006
+- 
+  source_code: BPEAKD
+  source_text: Kidney Disease
+  concept: snomedct:90708001
+access_description: Use limited to studies of growth rate.
