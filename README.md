@@ -8,6 +8,13 @@ Common Access Model designed to support core data operations for cloud repositor
 
 [https://include-dcc.github.io/common-access-model](https://include-dcc.github.io/common-access-model)
 
+## Developer Tools
+
+There are several pre-defined command-recipes available.
+They are written for the command runner [just](https://github.com/casey/just/). To list all pre-defined commands, run `just` or `just --list`.
+
+Please run `just install` to enable git pre-commit hooks that review formatting.
+
 ## Repository Structure
 
 * [docs/](docs/) - mkdocs-managed documentation
@@ -22,11 +29,6 @@ Common Access Model designed to support core data operations for cloud repositor
       Python datamodel
 * [tests/](tests/) - Python tests
   * [data/](tests/data) - Example data
-
-## Developer Tools
-
-There are several pre-defined command-recipes available.
-They are written for the command runner [just](https://github.com/casey/just/). To list all pre-defined commands, run `just` or `just --list`.
 
 ## Credits
 
