@@ -80,10 +80,10 @@ types:
     uri: xsd:string
     base: str
     description: Dewrangle pt global ID. For FHIR Patient Resources.
-  onGlobalID:
+  pnGlobalID:
     uri: xsd:string
     base: str
-    description: Dewrangle on global ID. For FHIR Person Resources.
+    description: Dewrangle pn global ID. For FHIR Person Resources.
   obGlobalID:
     uri: xsd:string
     base: str
@@ -332,7 +332,7 @@ classes:
       - subject_id
     slot_usage:
       person_id:
-        range: onGlobalID
+        range: pnGlobalID
         required: true
         identifier: true
       subject_id:
