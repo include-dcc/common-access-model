@@ -2,7 +2,6 @@
 [default.extend-words]
 NAMD = "NAMD"
 BA = "BA"
-pnGlobalID = "pnGlobalID"
 
 # Real typos that are encountered from other sources
 # (currently one from OBI, specify) and an unrecognized acronym, NAMD
