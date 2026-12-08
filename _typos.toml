@@ -2,8 +2,15 @@
 [default.extend-words]
 NAMD = "NAMD"
 BA = "BA"
+pnGlobalID = "pnGlobalID"
 
 # Real typos that are encountered from other sources
 # (currently one from OBI, specify) and an unrecognized acronym, NAMD
 [default.extend-identifiers]
 specificy = "specificy"
+
+[type.yaml]
+extend-ignore-re = [
+    # Ignore YAML keys (anything on the left-hand side of a colon)
+    "(?m)^\\s*(?:-\\s*)?[a-zA-Z0-9_-]+\\s*:",
+]
