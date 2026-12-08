@@ -9,8 +9,14 @@ pnGlobalID = "pnGlobalID"
 [default.extend-identifiers]
 specificy = "specificy"
 
+[default]
+extend-ignore-re = [
+    # Ignore any two-letter prefix followed by GlobalID (e.g., pnGlobalID, ptGlobalID)
+    "\\b[a-zA-Z]{2}GlobalID\\b",
+]
+
 [type.yaml]
 extend-ignore-re = [
     # Ignore YAML keys (anything on the left-hand side of a colon)
-    "(?m)^\\s*(?:-\\s*)?[a-zA-Z0-9_-]+\\s*:",
+    #"(?m)^\\s*(?:-\\s*)?[a-zA-Z0-9_-]+\\s*:",
 ]
