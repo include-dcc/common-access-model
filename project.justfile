@@ -36,4 +36,4 @@ gen-monolith:
 
 [group('project management')]
 precommit:
-  pre-commit install
+  uv run pre-commit install
