@@ -122,10 +122,10 @@ types:
     from_schema: https://includedcc.org/common-access-model
     base: str
     uri: xsd:string
-  onGlobalID:
-    name: onGlobalID
-    definition_uri: https://includedcc.org/common-access-model/OnGlobalID
-    description: Dewrangle on global ID. For FHIR Person Resources.
+  pnGlobalID:
+    name: pnGlobalID
+    definition_uri: https://includedcc.org/common-access-model/PnGlobalID
+    description: Dewrangle pn global ID. For FHIR Person Resources.
     from_schema: https://includedcc.org/common-access-model
     base: str
     uri: xsd:string
@@ -30931,7 +30931,7 @@ slots:
     - Person
     is_usage_slot: true
     usage_slot_name: person_id
-    range: onGlobalID
+    range: pnGlobalID
     required: true
     multivalued: false
   Person_subject_id:
@@ -31775,7 +31775,7 @@ classes:
       person_id:
         name: person_id
         identifier: true
-        range: onGlobalID
+        range: pnGlobalID
         required: true
       subject_id:
         name: subject_id
@@ -32395,7 +32395,7 @@ classes:
     class_uri: cam:Dataset
 metamodel_version: 1.11.0
 source_file: common_access_model.yaml
-source_file_date: '2026-12-03T23:22:07'
+source_file_date: '2026-12-08T21:02:48'
 source_file_size: 45329
-generation_date: '2026-12-03T23:22:20'
+generation_date: '2026-12-08T21:02:56'
 
