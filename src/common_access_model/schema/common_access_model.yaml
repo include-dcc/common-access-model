@@ -73,7 +73,7 @@ types:
   pnGlobalID:
     uri: xsd:string
     base: str
-    description: Dewrangle pn global ID. For FHIR Person Resources.
+    description: Dewrangle p n global ID. For FHIR Person Resources.
   obGlobalID:
     uri: xsd:string
     base: str
@@ -314,7 +314,8 @@ classes:
         identifier: true
   Person:
     title: Person
-    description: Links Subjects across study contexts. All Subjects in a given person record
+    description:
+      Links Subjects across study contexts. All Subjects in a given person record
       are known to be the same individual.
     mixins:
       - Record
@@ -728,7 +729,7 @@ slots:
     title: Data Use Disease Limitation
     description: If the access is limited to a specific disease purpose,
       it is specified here. This is an assigned standardized term. It
-      may be assigned secondhand and therefore not be guaranteed computable 
+      may be assigned secondhand and therefore not be guaranteed computable
       with respect to the original limitations.
     range: Concept
   access_description:
