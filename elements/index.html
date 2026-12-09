@@ -615,6 +615,18 @@
 <td>A specific assay that was performed on given subject(s) or sample(s)</td>
 </tr>
 <tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="SequencingAssay/">SequencingAssay</a></td>
+<td>A sequencing experiment performed on a Biospecimen</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="GenomicsAssay/">GenomicsAssay</a></td>
+<td>A whole genome or whole exome sequencing experiment performed on a Biospecime...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="TranscriptomicsAssay/">TranscriptomicsAssay</a></td>
+<td>An RNA sequencing experiment performed on a Biospecimen</td>
+</tr>
+<tr>
 <td><a href="BiospecimenCollection/">BiospecimenCollection</a></td>
 <td>A biospecimen collection event which yields one or more Samples</td>
 </tr>
@@ -748,6 +760,10 @@
 <tr>
 <td><a href="actual_number_of_participants/">actual_number_of_participants</a></td>
 <td>Total participants included at this time</td>
+</tr>
+<tr>
+<td><a href="adapter_sequencing/">adapter_sequencing</a></td>
+<td>The adapter sequence used, if known</td>
 </tr>
 <tr>
 <td><a href="age_at_assertion/">age_at_assertion</a></td>
@@ -954,6 +970,10 @@
 <td>Total expected number of participants to be recruited</td>
 </tr>
 <tr>
+<td><a href="experiment_strategy/">experiment_strategy</a></td>
+<td>The sequencing strategy used</td>
+</tr>
+<tr>
 <td><a href="external_id/">external_id</a></td>
 <td>Other identifiers for this entity, eg, from the submitting study or in system...</td>
 </tr>
@@ -1010,6 +1030,10 @@
 <td>The name of the file</td>
 </tr>
 <tr>
+<td><a href="flow_cell/">flow_cell</a></td>
+<td>The flow cell identifier for this read group</td>
+</tr>
+<tr>
 <td><a href="format/">format</a></td>
 <td>The format of the file</td>
 </tr>
@@ -1034,6 +1058,10 @@
 <td>Name of the institution this record is associated with</td>
 </tr>
 <tr>
+<td><a href="instrument_model/">instrument_model</a></td>
+<td>The sequencing instrument model used</td>
+</tr>
+<tr>
 <td><a href="internal_uri/">internal_uri</a></td>
 <td>URI/URL for internal access to the data</td>
 </tr>
@@ -1042,12 +1070,52 @@
 <td>The title of the Investigator, eg, "Assistant Professor"</td>
 </tr>
 <tr>
+<td><a href="is_adapter_trimmed/">is_adapter_trimmed</a></td>
+<td>Whether adapter sequences were trimmed</td>
+</tr>
+<tr>
+<td><a href="is_paired_end/">is_paired_end</a></td>
+<td>Whether the sequencing reads are paired-end</td>
+</tr>
+<tr>
+<td><a href="lane_number/">lane_number</a></td>
+<td>The lane number for this read group</td>
+</tr>
+<tr>
 <td><a href="language/">language</a></td>
 <td>The ISO 639 language code of this entity</td>
 </tr>
 <tr>
 <td><a href="laterality/">laterality</a></td>
 <td>Laterality that further refine the specific location of biospecimen collectio...</td>
+</tr>
+<tr>
+<td><a href="library_name/">library_name</a></td>
+<td>The name of the sequencing library</td>
+</tr>
+<tr>
+<td><a href="library_selection/">library_selection</a></td>
+<td>The library selection method used</td>
+</tr>
+<tr>
+<td><a href="library_strand/">library_strand</a></td>
+<td>The strandedness of the sequencing library</td>
+</tr>
+<tr>
+<td><a href="max_insert_size/">max_insert_size</a></td>
+<td>The maximum insert size, in base pairs</td>
+</tr>
+<tr>
+<td><a href="mean_depth/">mean_depth</a></td>
+<td>The mean sequencing depth of coverage</td>
+</tr>
+<tr>
+<td><a href="mean_insert_size/">mean_insert_size</a></td>
+<td>The mean insert size, in base pairs</td>
+</tr>
+<tr>
+<td><a href="mean_read_length/">mean_read_length</a></td>
+<td>The mean read length, in base pairs</td>
 </tr>
 <tr>
 <td><a href="method/">method</a></td>
@@ -1078,6 +1146,10 @@
 <td>Global ID for the Person record</td>
 </tr>
 <tr>
+<td><a href="platform/">platform</a></td>
+<td>The sequencing platform used</td>
+</tr>
+<tr>
 <td><a href="principal_investigator/">principal_investigator</a></td>
 <td>The Principal Investigator(s) responsible for the study</td>
 </tr>
@@ -1094,6 +1166,10 @@
 <td>Publications associated with this Record</td>
 </tr>
 <tr>
+<td><a href="quality_scale/">quality_scale</a></td>
+<td>The quality score scale used for this read group</td>
+</tr>
+<tr>
 <td><a href="quantity_number/">quantity_number</a></td>
 <td>The total quantity of the specimen</td>
 </tr>
@@ -1104,6 +1180,14 @@
 <tr>
 <td><a href="race/">race</a></td>
 <td>Race of Participant</td>
+</tr>
+<tr>
+<td><a href="read_pair_number/">read_pair_number</a></td>
+<td>The read pair number (1 or 2) for this read group, for paired-end sequencing</td>
+</tr>
+<tr>
+<td><a href="reference_genome/">reference_genome</a></td>
+<td>The reference genome build this file is aligned to or was generated against</td>
 </tr>
 <tr>
 <td><a href="relation/">relation</a></td>
@@ -1136,6 +1220,10 @@
 <tr>
 <td><a href="selection_criteria/">selection_criteria</a></td>
 <td>Brief description of inclusion and/or exclusion criteria for the study</td>
+</tr>
+<tr>
+<td><a href="sequencing_mode/">sequencing_mode</a></td>
+<td>The sequencing library mode used, e</td>
 </tr>
 <tr>
 <td><a href="sex/">sex</a></td>
@@ -1194,8 +1282,16 @@
 <td>Type of entity this record represents</td>
 </tr>
 <tr>
+<td><a href="target_capture_kit/">target_capture_kit</a></td>
+<td>The target capture kit used, if any</td>
+</tr>
+<tr>
 <td><a href="target_concept_curie/">target_concept_curie</a></td>
 <td>The concept to which this term relates</td>
+</tr>
+<tr>
+<td><a href="total_reads/">total_reads</a></td>
+<td>The total number of reads generated</td>
 </tr>
 <tr>
 <td><a href="value_concept/">value_concept</a></td>
@@ -1252,6 +1348,22 @@
 <tr>
 <td><a href="website/">website</a></td>
 <td>Website with more information about this entity</td>
+</tr>
+<tr>
+<td><a href="workflow_endpoint/">workflow_endpoint</a></td>
+<td>The endpoint of the workflow that produced this file</td>
+</tr>
+<tr>
+<td><a href="workflow_tool/">workflow_tool</a></td>
+<td>The tool used by the workflow that produced this file</td>
+</tr>
+<tr>
+<td><a href="workflow_type/">workflow_type</a></td>
+<td>The type of workflow that produced this file</td>
+</tr>
+<tr>
+<td><a href="workflow_version/">workflow_version</a></td>
+<td>The version of the workflow tool used to produce this file</td>
 </tr>
 </tbody>
 </table>
@@ -1325,6 +1437,14 @@
 <td>Laterality information for the site</td>
 </tr>
 <tr>
+<td><a href="EnumLibrarySelection/">EnumLibrarySelection</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="EnumLibraryStrand/">EnumLibraryStrand</a></td>
+<td>Sequencing library strandedness, indicating whether the library is single-str...</td>
+</tr>
+<tr>
 <td><a href="EnumOrganism/">EnumOrganism</a></td>
 <td>Common Organism types</td>
 </tr>
@@ -1345,12 +1465,36 @@
 <td>Participant Race</td>
 </tr>
 <tr>
+<td><a href="EnumReadGroupQualityScale/">EnumReadGroupQualityScale</a></td>
+<td>Quality score encoding used in FASTQ files, from the LinkML valuesets Sequenc...</td>
+</tr>
+<tr>
+<td><a href="EnumReferenceGenome/">EnumReferenceGenome</a></td>
+<td></td>
+</tr>
+<tr>
 <td><a href="EnumResearchDomain/">EnumResearchDomain</a></td>
 <td>Domains of research activities</td>
 </tr>
 <tr>
 <td><a href="EnumSampleCollectionMethod/">EnumSampleCollectionMethod</a></td>
 <td>The approach used to collect the biospecimen</td>
+</tr>
+<tr>
+<td><a href="EnumSequencingInstrument/">EnumSequencingInstrument</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="EnumSequencingMode/">EnumSequencingMode</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="EnumSequencingPlatform/">EnumSequencingPlatform</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="EnumSequencingStrategy/">EnumSequencingStrategy</a></td>
+<td></td>
 </tr>
 <tr>
 <td><a href="EnumSex/">EnumSex</a></td>

@@ -36,6 +36,14 @@ imports:
 - enums/EnumUnknown
 - enums/EnumUnknownOther
 - enums/EnumVitalStatus
+- enums/EnumLibraryStrand
+- enums/EnumLibrarySelection
+- enums/EnumSequencingInstrument
+- enums/EnumSequencingMode
+- enums/EnumSequencingPlatform
+- enums/EnumSequencingStrategy
+- enums/EnumReadGroupQualityScale
+- enums/EnumReferenceGenome
 license: MIT
 prefixes:
   cam:
@@ -101,6 +109,9 @@ prefixes:
   ucum:
     prefix_prefix: ucum
     prefix_reference: https://units-of-measurement.org/
+  valuesets:
+    prefix_prefix: valuesets
+    prefix_reference: https://w3id.org/valuesets/
 default_prefix: cam
 default_range: string
 types:
@@ -12408,45 +12419,45 @@ enums:
     description: Individuals or organizations making assertions.
     from_schema: https://includedcc.org/common-access-model/EnumAsserterType
     permissible_values:
-      CAMO:0000016:
-        text: CAMO:0000016
-        description: Assertion made by research staff.
-        title: Research Staff Asserted
-        aliases:
-        - investigator_assessment
       CAMO:0000017:
         text: CAMO:0000017
         description: Assertion documented by a healthcare system or provider.
+        meaning: CAMO:0000017
         title: Healthcare Asserted
-        aliases:
-        - medical_record
+      CAMO:0000019:
+        text: CAMO:0000019
+        description: Assertion made by a study participant.
+        meaning: CAMO:0000019
+        title: Participant Asserted
+      CAMO:0000016:
+        text: CAMO:0000016
+        description: Assertion made by research staff.
+        meaning: CAMO:0000016
+        title: Research Staff Asserted
+      CAMO:0000020:
+        text: CAMO:0000020
+        description: Assertion made by a study participant's representative or representatives.
+        meaning: CAMO:0000020
+        title: Representative Asserted
       CAMO:0000018:
         text: CAMO:0000018
         description: Assertion made by a study participant, their representative,
           or some combination.
+        meaning: CAMO:0000018
         title: Participant or Representative Asserted
-        aliases:
-        - participant_or_caregiver_report
-      CAMO:0000019:
-        text: CAMO:0000019
-        description: Assertion made by a study participant.
-        title: Participant Asserted
-      CAMO:0000020:
-        text: CAMO:0000020
-        description: Assertion made by a study participant's representative or representatives.
-        title: Representative Asserted
       CAMO:0000021:
         text: CAMO:0000021
         description: Assertion made by a study participant's caregiver or caregivers.
+        meaning: CAMO:0000021
         title: Caregiver Asserted
     reachable_from:
-      source_ontology: camo
+      source_ontology: https://github.com/include-dcc/camo/releases/download/v2026-12-03/camo.owl
       source_nodes:
       - CAMO:0000015
       relationship_types:
       - rdfs:subClassOf
       is_direct: false
-      include_self: true
+      include_self: false
   EnumAvailabilityStatus:
     name: EnumAvailabilityStatus
     definition_uri: https://includedcc.org/common-access-model/EnumAvailabilityStatus/EnumAvailabilityStatus
@@ -14328,42 +14339,41 @@ enums:
     title: Data Source Type
     from_schema: https://includedcc.org/common-access-model/EnumDataSourceType
     permissible_values:
-      CAMO:0000014:
-        text: CAMO:0000014
-        description: Data obtained directly from an Electronic Health Record.
-        title: Electronic Health Record
-        aliases:
-        - medical_record
+      CAMO:0000012:
+        text: CAMO:0000012
+        description: Data obtained directly by research staff examining the participant.
+        meaning: CAMO:0000012
+        title: Interview
+      CAMO:0000013:
+        text: CAMO:0000013
+        description: Data obtained by research staff interviewing participants, representatives,
+          or others.
+        meaning: CAMO:0000013
+        title: Physical Examination
       CAMO:0000010:
         text: CAMO:0000010
         description: Data obtained from a survey or questionnaire given to a participant
           or their representative.
+        meaning: CAMO:0000010
         title: Survey
-        aliases:
-        - participant_or_caregiver_report
       CAMO:0000011:
         text: CAMO:0000011
         description: Data obtained by research staff for the study.
+        meaning: CAMO:0000011
         title: Research Assessment
-        aliases:
-        - investigator_assessment
-      CAMO:0000012:
-        text: CAMO:0000012
-        description: Data obtained by research staff interviewing participants, representatives,
-          or others.
-        title: Interview
-      CAMO:0000013:
-        text: CAMO:0000013
-        description: Data obtained directly by research staff examining the participant.
-        title: Physical Examination
+      CAMO:0000014:
+        text: CAMO:0000014
+        description: Data obtained directly from an Electronic Health Record.
+        meaning: CAMO:0000014
+        title: Electronic Health Record
     reachable_from:
-      source_ontology: camo
+      source_ontology: https://github.com/include-dcc/camo/releases/download/v2026-12-03/camo.owl
       source_nodes:
       - CAMO:0000009
       relationship_types:
       - rdfs:subClassOf
       is_direct: false
-      include_self: true
+      include_self: false
   EnumDataUseModifier:
     name: EnumDataUseModifier
     definition_uri: https://includedcc.org/common-access-model/EnumDataUseModifier/EnumDataUseModifier
@@ -23862,55 +23872,49 @@ enums:
     description: Enumerations describing research family type
     from_schema: https://includedcc.org/common-access-model/EnumFamilyType
     permissible_values:
-      CAMO:0000002:
-        text: CAMO:0000002
-        description: This family study includes at a minimum one parent and one child.
-        title: Parent(s) and Child(ren)
-      CAMO:0000003:
-        text: CAMO:0000003
-        description: This family study includes at a minimum one parent and one affected
-          child.
-        title: Duo
-        aliases:
-        - duo
-      CAMO:0000004:
-        text: CAMO:0000004
-        description: This family study includes at a minimum two parents of one affected
-          child.
-        title: Trio
-        aliases:
-        - trio
+      CAMO:0000006:
+        text: CAMO:0000006
+        meaning: CAMO:0000006
+        title: Case Only
+      CAMO:0000007:
+        text: CAMO:0000007
+        meaning: CAMO:0000007
+        title: Proband Only
       CAMO:0000005:
         text: CAMO:0000005
         description: This family study includes at a minimum two parents of one affected
           child and at least one other child.
+        meaning: CAMO:0000005
         title: Trio+
-        aliases:
-        - trio_plus
-      CAMO:0000006:
-        text: CAMO:0000006
-        description: This family study includes only one or more cases.
-        title: Case Only
-      CAMO:0000007:
-        text: CAMO:0000007
-        description: This family study includes only one or more probands.
-        title: Proband Only
-        aliases:
-        - proband_only
+      CAMO:0000003:
+        text: CAMO:0000003
+        description: This family study includes at a minimum one parent and one affected
+          child.
+        meaning: CAMO:0000003
+        title: Duo
+      CAMO:0000004:
+        text: CAMO:0000004
+        description: This family study includes at a minimum two parents of one affected
+          child.
+        meaning: CAMO:0000004
+        title: Trio
       CAMO:0000008:
         text: CAMO:0000008
-        description: This family study includes only one or more controls.
+        meaning: CAMO:0000008
         title: Control Only
-        aliases:
-        - control_only
+      CAMO:0000002:
+        text: CAMO:0000002
+        description: This family study includes at a minimum one parent and one child.
+        meaning: CAMO:0000002
+        title: Parent(s) and Child(ren)
     reachable_from:
-      source_ontology: camo
+      source_ontology: https://github.com/include-dcc/camo/releases/download/v2026-12-03/camo.owl
       source_nodes:
       - CAMO:0000001
       relationship_types:
       - rdfs:subClassOf
       is_direct: false
-      include_self: true
+      include_self: false
   EnumFileHashType:
     name: EnumFileHashType
     definition_uri: https://includedcc.org/common-access-model/EnumFileHashType/EnumFileHashType
@@ -23919,43 +23923,31 @@ enums:
     permissible_values:
       MS:1000568:
         text: MS:1000568
-        description: MD5 (Message-Digest algorithm 5) is a (now deprecated) cryptographic
-          hash function with a 128-bit hash value used to check the integrity of files.
+        meaning: MS:1000568
         title: MD5
-        aliases:
-        - md5
+      MS:1000569:
+        text: MS:1000569
+        meaning: MS:1000569
+        title: SHA-1
       CAMO:0000022:
         text: CAMO:0000022
         description: The entity tag is a hash of the object. The ETag reflects changes
           only to the contents of an object, not its metadata. The ETag may or may
           not be an MD5 digest of the object data.
+        meaning: CAMO:0000022
         title: ETag
-        aliases:
-        - etag
-      MS:1000569:
-        text: MS:1000569
-        description: SHA-1 (Secure Hash Algorithm-1) is a cryptographic hash function
-          designed by the National Security Agency (NSA). It is also used to verify
-          file integrity. Since 2011 it has been deprecated by the NIST as a U. S.
-          government standard.
-        title: SHA-1
-        aliases:
-        - sha1
       MS:1003151:
         text: MS:1003151
-        description: SHA-256 (member of Secure Hash Algorithm-2 family) is a cryptographic
-          hash function designed by the National Security Agency (NSA) and published
-          by the NIST as a U. S. government standard. It is also used to verify file
-          integrity.
+        meaning: MS:1003151
         title: SHA-256
     reachable_from:
-      source_ontology: camo
+      source_ontology: https://github.com/include-dcc/camo/releases/download/v2026-12-03/camo.owl
       source_nodes:
       - MS:1000561
       relationship_types:
       - rdfs:subClassOf
       is_direct: false
-      include_self: true
+      include_self: false
   EnumLaterality:
     name: EnumLaterality
     definition_uri: https://includedcc.org/common-access-model/EnumLaterality/EnumLaterality
@@ -28413,40 +28405,35 @@ enums:
       CAMO:0000024:
         text: CAMO:0000024
         description: Study participant with consent, assent, or waiver of consent.
+        meaning: CAMO:0000024
         title: Participant
-        aliases:
-        - participant
+      CAMO:0000028:
+        text: CAMO:0000028
+        description: A group of entities or things being assessed as a whole.
+        meaning: CAMO:0000028
+        title: Group
       CAMO:0000025:
         text: CAMO:0000025
         description: An individual not directly participating in a study, eg, the
           subject of a reported family history.
+        meaning: CAMO:0000025
         title: Non-Participant
-        aliases:
-        - non_participant
       CAMO:0000026:
         text: CAMO:0000026
+        meaning: CAMO:0000026
         title: Cell Line
-        aliases:
-        - cell_line
       CAMO:0000027:
         text: CAMO:0000027
+        meaning: CAMO:0000027
         title: Animal Model
-        aliases:
-        - animal_model
-      CAMO:0000028:
-        text: CAMO:0000028
-        description: A group of entities or things being assessed as a whole.
-        title: Group
-        aliases:
-        - group
     reachable_from:
-      source_ontology: camo
+      source_ontology: https://github.com/include-dcc/camo/releases/download/v2026-12-03/camo.owl
       source_nodes:
       - CAMO:0000023
       relationship_types:
       - rdfs:subClassOf
       is_direct: false
-      include_self: true
+      include_self: false
   EnumUnknown:
     name: EnumUnknown
     definition_uri: https://includedcc.org/common-access-model/EnumUnknown/EnumUnknown
@@ -28490,6 +28477,327 @@ enums:
         title: Alive
         aliases:
         - alive
+  EnumLibraryStrand:
+    name: EnumLibraryStrand
+    definition_uri: https://includedcc.org/common-access-model/EnumLibraryStrand/EnumLibraryStrand
+    description: Sequencing library strandedness, indicating whether the library is
+      single-stranded, double-stranded, or unstranded.
+    title: Library Strand
+    from_schema: https://includedcc.org/common-access-model/EnumLibraryStrand
+    permissible_values:
+      NCIT:C150427:
+        text: NCIT:C150427
+        description: Non-directional sequencing, where the reads can map from either
+          the transcript strand or its complement.
+        meaning: NCIT:C150427
+        title: Unstranded Library Sequencing
+      NCIT:C150428:
+        text: NCIT:C150428
+        description: Directional sequencing, where the first read (or the only read
+          in case of single end reads) is from the complement strand.
+        meaning: NCIT:C150428
+        title: First-strand Library Sequencing
+      NCIT:C150426:
+        text: NCIT:C150426
+        description: Directional sequencing, where the first read of the read pair
+          (or in case of single end reads, the only read) is from the transcript strand.
+        meaning: NCIT:C150426
+        title: Second-strand Library Sequencing
+  EnumLibrarySelection:
+    name: EnumLibrarySelection
+    definition_uri: https://includedcc.org/common-access-model/EnumLibrarySelection/EnumLibrarySelection
+    from_schema: https://includedcc.org/common-access-model/EnumLibrarySelection
+    permissible_values:
+      NCIT:C163986:
+        text: NCIT:C163986
+        description: A genomic library where the sample has been subjected to enrichment
+          via nucleic acid hybridization.
+        meaning: NCIT:C163986
+        title: Hybrid Selected Genomic Library
+      NCIT:C163987:
+        text: NCIT:C163987
+        description: A genomic library where the sample has been subjected to enrichment
+          via binding to a target protein or oligonucleotide prior to molecular analysis.
+        meaning: NCIT:C163987
+        title: Affinity Enriched Genomic Library
+      NCIT:C163988:
+        text: NCIT:C163988
+        description: A genomic library where the sample has been subjected to enrichment
+          via binding to immobilized poly-T oligonucleotides, which will preferentially
+          isolate polyadenylated (poly-A) RNAs.
+        meaning: NCIT:C163988
+        title: Poly-A Enriched Genomic Library
+      NCIT:C163989:
+        text: NCIT:C163989
+        description: A genomic library constructed to generate random DNA fragments
+          by subjecting a genomic sample to either amplification using random primers
+          or fragmentation via exposure to restriction enzymes or shear stress. The
+          fragments can then be cloned or sequenced directly.
+        meaning: NCIT:C163989
+        title: Randomly Selected Genomic Library
+      NCIT:C163990:
+        text: NCIT:C163990
+        description: A genomic library where the sample has been subjected to a ribosomal
+          RNA depletion step before it is amplified.
+        meaning: NCIT:C163990
+        title: rRNA Depleted Genomic Library
+      NCIT:C163991:
+        text: NCIT:C163991
+        description: A RNA library that has been fractionated by size exclusion methods
+          to enrich for microRNAs.
+        meaning: NCIT:C163991
+        title: miRNA Size Fractionated Genomic Library
+      NCIT:C17003:
+        text: NCIT:C17003
+        description: A method for amplifying a DNA base sequence using multiple rounds
+          of heat denaturation of the DNA and annealing of oligonucleotide primers
+          complementary to flanking regions in the presence of a heat-stable polymerase.
+          This results in duplication of the targeted DNA region. Newly synthesized
+          DNA strands can subsequently serve as additional templates for the same
+          primer sequences, so that successive rounds of primer annealing, strand
+          elongation, and dissociation produce rapid and highly specific amplification
+          of the desired sequence. PCR also can be used to detect the existence of
+          the defined sequence in a DNA sample.
+        meaning: NCIT:C17003
+        title: Polymerase Chain Reaction
+    reachable_from:
+      source_ontology: bioregistry:ncit
+      source_nodes:
+      - NCIT:C15241
+      relationship_types:
+      - rdfs:subClassOf
+      is_direct: false
+      include_self: false
+  EnumSequencingInstrument:
+    name: EnumSequencingInstrument
+    definition_uri: https://includedcc.org/common-access-model/EnumSequencingInstrument/EnumSequencingInstrument
+    title: Sequencing Instrument
+    from_schema: https://includedcc.org/common-access-model/EnumSequencingInstrument
+    permissible_values:
+      OBI:0002129:
+        text: OBI:0002129
+        description: A DNA sequencer that consists of a set of 10 HiSeq X Sequencing
+          Systems.
+        meaning: OBI:0002129
+        title: Illumina HiSeq X Ten
+  EnumSequencingMode:
+    name: EnumSequencingMode
+    definition_uri: https://includedcc.org/common-access-model/EnumSequencingMode/EnumSequencingMode
+    title: Sequencing Mode
+    from_schema: https://includedcc.org/common-access-model/EnumSequencingMode
+    permissible_values:
+      CAMO:0000030:
+        text: CAMO:0000030
+        description: Multi-pass reads of libraries with shorter DNA inserts (10kb-30kb).
+        meaning: CAMO:0000030
+        title: Circular Consensus Sequencing (CCS)
+      CAMO:0000031:
+        text: CAMO:0000031
+        description: Typically single-pass reads of libraries with long DNA inserts
+          (>30kb in length).
+        meaning: CAMO:0000031
+        title: Continuous Long Reads Sequencing (CLR)
+    reachable_from:
+      source_ontology: https://github.com/include-dcc/camo/releases/download/v2026-12-03/camo.owl
+      source_nodes:
+      - CAMO:0000029
+      relationship_types:
+      - rdfs:subClassOf
+      is_direct: false
+      include_self: false
+  EnumSequencingPlatform:
+    name: EnumSequencingPlatform
+    definition_uri: https://includedcc.org/common-access-model/EnumSequencingPlatform/EnumSequencingPlatform
+    title: Sequencing Platform
+    from_schema: https://includedcc.org/common-access-model/EnumSequencingPlatform
+    permissible_values:
+      NCIT:C146815:
+        text: NCIT:C146815
+        description: Complete Genomics Sequencing
+        meaning: NCIT:C146815
+        title: Complete Genomics Sequencing
+      NCIT:C146811:
+        text: NCIT:C146811
+        description: ABI SOLiD Sequencing
+        meaning: NCIT:C146811
+        title: ABI SOLiD Sequencing
+      NCIT:C146817:
+        text: NCIT:C146817
+        description: Illumina Sequencing
+        meaning: NCIT:C146817
+        title: Illumina Sequencing
+      NCIT:C146809:
+        text: NCIT:C146809
+        description: 454 Sequencing
+        meaning: NCIT:C146809
+        title: 454 Sequencing
+      NCIT:C146818:
+        text: NCIT:C146818
+        description: Nanopore Sequencing
+        meaning: NCIT:C146818
+        title: Nanopore Sequencing
+      NCIT:C146819:
+        text: NCIT:C146819
+        description: SMRT Sequencing
+        meaning: NCIT:C146819
+        title: SMRT Sequencing
+      NCIT:C125894:
+        text: NCIT:C125894
+        description: Ion Semiconductor Sequencing
+        meaning: NCIT:C125894
+        title: Ion Semiconductor Sequencing
+    reachable_from:
+      source_ontology: bioregistry:ncit
+      source_nodes:
+      - NCIT:C146815
+      - NCIT:C146811
+      - NCIT:C146817
+      - NCIT:C146809
+      - NCIT:C146818
+      - NCIT:C146819
+      - NCIT:C125894
+      is_direct: false
+      include_self: true
+  EnumSequencingStrategy:
+    name: EnumSequencingStrategy
+    definition_uri: https://includedcc.org/common-access-model/EnumSequencingStrategy/EnumSequencingStrategy
+    from_schema: https://includedcc.org/common-access-model/EnumSequencingStrategy
+    permissible_values:
+      NCIT:C101294:
+        text: NCIT:C101294
+        description: A procedure that can determine the DNA sequence for nearly the
+          entire genome of an individual.
+        meaning: NCIT:C101294
+        title: Whole Genome Sequencing
+      NCIT:C101295:
+        text: NCIT:C101295
+        description: A procedure that can determine the DNA sequence for all of the
+          exons in an individual.
+        meaning: NCIT:C101295
+        title: Whole Exome Sequencing
+      NCIT:C192768:
+        text: NCIT:C192768
+        description: The determination of the sequence of purines and pyrimidines
+          in a sample containing ribonucleic acid (RNA).
+        meaning: NCIT:C192768
+        title: RNA Sequence Analysis
+      NCIT:C156057:
+        text: NCIT:C156057
+        description: A next-generation or massively parallel high-throughput DNA sequencing-based
+          procedure that can identify and quantify the microRNA sequences present
+          in a biological sample.
+        meaning: NCIT:C156057
+        title: MicroRNA Sequencing
+      NCIT:C171152:
+        text: NCIT:C171152
+        description: A procedure that can determine the nucleotide sequence for all
+          of the RNA transcripts in an amplified nucleotide sample that was derived
+          from a single cell.
+        meaning: NCIT:C171152
+        title: Single Cell RNA Sequencing
+      NCIT:C198412:
+        text: NCIT:C198412
+        description: An application of next-generation targeted sequencing where the
+          sequencing primers are designed to specifically target a panel of multiple
+          genes or loci of interest.
+        meaning: NCIT:C198412
+        title: Multi-gene Panel Sequencing
+      NCIT:C158253:
+        text: NCIT:C158253
+        description: A DNA sequencing technique in which selected regions of an individual's
+          genome are sequenced.
+        meaning: NCIT:C158253
+        title: Targeted Genome Sequencing
+      NCIT:C158252:
+        text: NCIT:C158252
+        description: A type of whole transcriptome shotgun sequencing technique in
+          which select portions of the transcriptome are selected for sequencing.
+        meaning: NCIT:C158252
+        title: Targeted Transcriptome Sequencing
+      NCIT:C165222:
+        text: NCIT:C165222
+        description: The use of a high-throughput microarray where all of the known
+          CpG islands either in a single specimen or all of the known promoter sequences
+          of a specimen or a population group are coupled to beads or microwells to
+          determine which are methylated
+        meaning: NCIT:C165222
+        title: DNA Methylation Array
+      NCIT:C20085:
+        text: NCIT:C20085
+        description: The global analysis of cellular proteins. Proteomics uses a combination
+          of sophisticated techniques including two-dimensional (2D) gel electrophoresis,
+          image analysis, mass spectrometry, amino acid sequencing, and bio-informatics
+          to resolve comprehensively, to quantify, and to characterize proteins. The
+          application of proteomics provides major opportunities to elucidate disease
+          mechanisms and to identify new diagnostic markers and therapeutic targets.
+        meaning: NCIT:C20085
+        title: Proteomics
+      NCIT:C146818:
+        text: NCIT:C146818
+        description: A proprietary next-generation DNA sequencing technology from
+          Oxford Nanopore Technologies that can directly identify and sequence a DNA
+          molecule as it passes through a nanopore, driven by electrophoresis.
+        meaning: NCIT:C146818
+        title: Oxford Nanopore Sequencing
+  EnumReadGroupQualityScale:
+    name: EnumReadGroupQualityScale
+    definition_uri: https://includedcc.org/common-access-model/EnumReadGroupQualityScale/EnumReadGroupQualityScale
+    description: Quality score encoding used in FASTQ files, from the LinkML valuesets
+      SequenceQualityEncoding.
+    title: Read Group Quality Scale
+    from_schema: https://includedcc.org/common-access-model/EnumReadGroupQualityScale
+    permissible_values:
+      valuesets:SequenceQualityEncoding#ILLUMINA_1_3:
+        text: valuesets:SequenceQualityEncoding#ILLUMINA_1_3
+        description: Illumina 1.3+ (PHRED+64, ASCII offset 64)
+        meaning: valuesets:SequenceQualityEncoding#ILLUMINA_1_3
+        title: ILLUMINA_1_3
+      valuesets:SequenceQualityEncoding#ILLUMINA_1_5:
+        text: valuesets:SequenceQualityEncoding#ILLUMINA_1_5
+        description: Illumina 1.5+ (PHRED+64, special handling for 0-2)
+        meaning: valuesets:SequenceQualityEncoding#ILLUMINA_1_5
+        title: ILLUMINA_1_5
+      valuesets:SequenceQualityEncoding#ILLUMINA_1_8:
+        text: valuesets:SequenceQualityEncoding#ILLUMINA_1_8
+        description: Illumina 1.8+ (PHRED+33, modern standard)
+        meaning: valuesets:SequenceQualityEncoding#ILLUMINA_1_8
+        title: ILLUMINA_1_8
+      SANGER:
+        text: SANGER
+        description: Sanger/Phred+33 (PHRED scores, ASCII offset 33)
+        meaning: valuesets:SequenceQualityEncoding#SANGER
+        title: SANGER
+      SOLEXA:
+        text: SOLEXA
+        description: Solexa+64 (Solexa scores, ASCII offset 64)
+        meaning: valuesets:SequenceQualityEncoding#SOLEXA
+        title: SOLEXA
+    reachable_from:
+      source_ontology: linkml:valuesets
+      source_nodes:
+      - SequenceQualityEncoding
+      relationship_types:
+      - rdfs:subClassOf
+      is_direct: false
+      include_self: false
+  EnumReferenceGenome:
+    name: EnumReferenceGenome
+    definition_uri: https://includedcc.org/common-access-model/EnumReferenceGenome/EnumReferenceGenome
+    title: Reference Genome
+    from_schema: https://includedcc.org/common-access-model/EnumReferenceGenome
+    permissible_values:
+      loinc:LA14029-5:
+        text: loinc:LA14029-5
+        meaning: loinc:LA14029-5
+        title: GRCh37
+      loinc:LA26806-2:
+        text: loinc:LA26806-2
+        meaning: loinc:LA26806-2
+        title: GRCh38
+      loinc:LA14025-3:
+        text: loinc:LA14025-3
+        meaning: loinc:LA14025-3
+        title: hg19
 slots:
   study_id:
     name: study_id
@@ -30140,6 +30448,283 @@ slots:
     domain_of:
     - Dataset
     range: string
+  reference_genome:
+    name: reference_genome
+    definition_uri: https://includedcc.org/common-access-model/reference_genome
+    description: The reference genome build this file is aligned to or was generated
+      against.
+    title: Reference Genome
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:reference_genome
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: EnumReferenceGenome
+  workflow_endpoint:
+    name: workflow_endpoint
+    definition_uri: https://includedcc.org/common-access-model/workflow_endpoint
+    description: The endpoint of the workflow that produced this file. (Kids First
+      Dataservice field - workflow_endpoint)
+    title: Workflow Endpoint
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:workflow_endpoint
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: string
+  workflow_type:
+    name: workflow_type
+    definition_uri: https://includedcc.org/common-access-model/workflow_type
+    description: 'The type of workflow that produced this file. (Kids First Dataservice
+      field: workflow_type)'
+    title: Workflow Type
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:workflow_type
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: string
+  workflow_tool:
+    name: workflow_tool
+    definition_uri: https://includedcc.org/common-access-model/workflow_tool
+    description: 'The tool used by the workflow that produced this file. (Kids First
+      Dataservice field: workflow_tool)'
+    title: Workflow Tool
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:workflow_tool
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: string
+  workflow_version:
+    name: workflow_version
+    definition_uri: https://includedcc.org/common-access-model/workflow_version
+    description: The version of the workflow tool used to produce this file.
+    title: Workflow Version
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:workflow_version
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: string
+  flow_cell:
+    name: flow_cell
+    definition_uri: https://includedcc.org/common-access-model/flow_cell
+    description: The flow cell identifier for this read group.
+    title: Flow Cell
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:flow_cell
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: string
+  lane_number:
+    name: lane_number
+    definition_uri: https://includedcc.org/common-access-model/lane_number
+    description: The lane number for this read group.
+    title: Lane Number
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:lane_number
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: integer
+  quality_scale:
+    name: quality_scale
+    definition_uri: https://includedcc.org/common-access-model/quality_scale
+    description: The quality score scale used for this read group.
+    title: Quality Scale
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:quality_scale
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: EnumReadGroupQualityScale
+  library_name:
+    name: library_name
+    definition_uri: https://includedcc.org/common-access-model/library_name
+    description: The name of the sequencing library.
+    title: Library Name
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:library_name
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: string
+  experiment_strategy:
+    name: experiment_strategy
+    definition_uri: https://includedcc.org/common-access-model/experiment_strategy
+    description: The sequencing strategy used.
+    title: Experiment Strategy
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:experiment_strategy
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: EnumSequencingStrategy
+  library_strand:
+    name: library_strand
+    definition_uri: https://includedcc.org/common-access-model/library_strand
+    description: The strandedness of the sequencing library.
+    title: Library Strand
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:library_strand
+    owner: TranscriptomicsAssay
+    domain_of:
+    - TranscriptomicsAssay
+    range: EnumLibraryStrand
+  library_selection:
+    name: library_selection
+    definition_uri: https://includedcc.org/common-access-model/library_selection
+    description: The library selection method used.
+    title: Library Selection
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:library_selection
+    owner: TranscriptomicsAssay
+    domain_of:
+    - TranscriptomicsAssay
+    range: EnumLibrarySelection
+  is_paired_end:
+    name: is_paired_end
+    definition_uri: https://includedcc.org/common-access-model/is_paired_end
+    description: Whether the sequencing reads are paired-end.
+    title: Is Paired End
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:is_paired_end
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: boolean
+  platform:
+    name: platform
+    definition_uri: https://includedcc.org/common-access-model/platform
+    description: The sequencing platform used.
+    title: Platform
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:platform
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: EnumSequencingPlatform
+  instrument_model:
+    name: instrument_model
+    definition_uri: https://includedcc.org/common-access-model/instrument_model
+    description: The sequencing instrument model used.
+    title: Instrument Model
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:instrument_model
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: EnumSequencingInstrument
+  max_insert_size:
+    name: max_insert_size
+    definition_uri: https://includedcc.org/common-access-model/max_insert_size
+    description: The maximum insert size, in base pairs.
+    title: Max Insert Size
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:max_insert_size
+    owner: GenomicsAssay
+    domain_of:
+    - GenomicsAssay
+    range: integer
+  mean_insert_size:
+    name: mean_insert_size
+    definition_uri: https://includedcc.org/common-access-model/mean_insert_size
+    description: The mean insert size, in base pairs.
+    title: Mean Insert Size
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:mean_insert_size
+    owner: GenomicsAssay
+    domain_of:
+    - GenomicsAssay
+    range: float
+  mean_depth:
+    name: mean_depth
+    definition_uri: https://includedcc.org/common-access-model/mean_depth
+    description: The mean sequencing depth of coverage.
+    title: Mean Depth
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:mean_depth
+    owner: GenomicsAssay
+    domain_of:
+    - GenomicsAssay
+    range: float
+  total_reads:
+    name: total_reads
+    definition_uri: https://includedcc.org/common-access-model/total_reads
+    description: The total number of reads generated.
+    title: Total Reads
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:total_reads
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: integer
+  mean_read_length:
+    name: mean_read_length
+    definition_uri: https://includedcc.org/common-access-model/mean_read_length
+    description: The mean read length, in base pairs.
+    title: Mean Read Length
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:mean_read_length
+    owner: GenomicsAssay
+    domain_of:
+    - GenomicsAssay
+    range: integer
+  target_capture_kit:
+    name: target_capture_kit
+    definition_uri: https://includedcc.org/common-access-model/target_capture_kit
+    description: The target capture kit used, if any.
+    title: Target Capture Kit
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:target_capture_kit
+    owner: GenomicsAssay
+    domain_of:
+    - GenomicsAssay
+    range: string
+  read_pair_number:
+    name: read_pair_number
+    definition_uri: https://includedcc.org/common-access-model/read_pair_number
+    description: The read pair number (1 or 2) for this read group, for paired-end
+      sequencing.
+    title: Read Pair Number
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:read_pair_number
+    range: integer
+  is_adapter_trimmed:
+    name: is_adapter_trimmed
+    definition_uri: https://includedcc.org/common-access-model/is_adapter_trimmed
+    description: Whether adapter sequences were trimmed.
+    title: Is Adapter Trimmed
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:is_adapter_trimmed
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: boolean
+  adapter_sequencing:
+    name: adapter_sequencing
+    definition_uri: https://includedcc.org/common-access-model/adapter_sequencing
+    description: The adapter sequence used, if known.
+    title: Adapter Sequence
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:adapter_sequencing
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: string
+  sequencing_mode:
+    name: sequencing_mode
+    definition_uri: https://includedcc.org/common-access-model/sequencing_mode
+    description: The sequencing library mode used, e.g., CCS or CLR.
+    title: Sequencing Mode
+    from_schema: https://includedcc.org/common-access-model
+    slot_uri: cam:sequencing_mode
+    owner: SequencingAssay
+    domain_of:
+    - SequencingAssay
+    range: EnumSequencingMode
   Record_access_policy_id:
     name: Record_access_policy_id
     definition_uri: https://includedcc.org/common-access-model/access_policy_id
@@ -31661,6 +32246,122 @@ classes:
         name: assay_type
         required: true
     class_uri: cam:Assay
+  SequencingAssay:
+    name: SequencingAssay
+    definition_uri: https://includedcc.org/common-access-model/SequencingAssay
+    description: A sequencing experiment performed on a Biospecimen.
+    title: Sequencing Experiment Assay
+    from_schema: https://includedcc.org/common-access-model
+    is_a: Assay
+    slots:
+    - Assay_assay_id
+    - Assay_subject_id
+    - Assay_sample_id
+    - Assay_file_id
+    - Assay_assay_type
+    - assay_source
+    - activity_definition_id
+    - external_id
+    - Record_access_policy_id
+    - Record_study_id
+    - library_name
+    - experiment_strategy
+    - is_paired_end
+    - platform
+    - instrument_model
+    - total_reads
+    - is_adapter_trimmed
+    - adapter_sequencing
+    - quality_scale
+    - reference_genome
+    - workflow_type
+    - workflow_tool
+    - workflow_version
+    - workflow_endpoint
+    - flow_cell
+    - lane_number
+    - sequencing_mode
+    class_uri: cam:SequencingAssay
+  GenomicsAssay:
+    name: GenomicsAssay
+    definition_uri: https://includedcc.org/common-access-model/GenomicsAssay
+    description: A whole genome or whole exome sequencing experiment performed on
+      a Biospecimen.
+    title: WGS/WXS Assay
+    from_schema: https://includedcc.org/common-access-model
+    is_a: SequencingAssay
+    slots:
+    - Assay_assay_id
+    - Assay_subject_id
+    - Assay_sample_id
+    - Assay_file_id
+    - Assay_assay_type
+    - assay_source
+    - activity_definition_id
+    - external_id
+    - Record_access_policy_id
+    - Record_study_id
+    - library_name
+    - experiment_strategy
+    - is_paired_end
+    - platform
+    - instrument_model
+    - total_reads
+    - is_adapter_trimmed
+    - adapter_sequencing
+    - quality_scale
+    - reference_genome
+    - workflow_type
+    - workflow_tool
+    - workflow_version
+    - workflow_endpoint
+    - flow_cell
+    - lane_number
+    - sequencing_mode
+    - max_insert_size
+    - mean_insert_size
+    - mean_depth
+    - mean_read_length
+    - target_capture_kit
+    class_uri: cam:GenomicsAssay
+  TranscriptomicsAssay:
+    name: TranscriptomicsAssay
+    definition_uri: https://includedcc.org/common-access-model/TranscriptomicsAssay
+    description: An RNA sequencing experiment performed on a Biospecimen.
+    title: RNA Sequencing Assay
+    from_schema: https://includedcc.org/common-access-model
+    is_a: SequencingAssay
+    slots:
+    - Assay_assay_id
+    - Assay_subject_id
+    - Assay_sample_id
+    - Assay_file_id
+    - Assay_assay_type
+    - assay_source
+    - activity_definition_id
+    - external_id
+    - Record_access_policy_id
+    - Record_study_id
+    - library_name
+    - experiment_strategy
+    - is_paired_end
+    - platform
+    - instrument_model
+    - total_reads
+    - is_adapter_trimmed
+    - adapter_sequencing
+    - quality_scale
+    - reference_genome
+    - workflow_type
+    - workflow_tool
+    - workflow_version
+    - workflow_endpoint
+    - flow_cell
+    - lane_number
+    - sequencing_mode
+    - library_strand
+    - library_selection
+    class_uri: cam:TranscriptomicsAssay
   Dataset:
     name: Dataset
     definition_uri: https://includedcc.org/common-access-model/Dataset
@@ -31694,7 +32395,7 @@ classes:
     class_uri: cam:Dataset
 metamodel_version: 1.11.0
 source_file: common_access_model.yaml
-source_file_date: '2026-10-30T20:55:07'
-source_file_size: 40459
-generation_date: '2026-10-30T20:55:18'
+source_file_date: '2026-12-09T00:10:24'
+source_file_size: 45329
+generation_date: '2026-12-09T00:10:36'
 

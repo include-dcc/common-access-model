@@ -316,6 +316,34 @@ File {
     string storage_class  
     uriorcurieList external_id  
 }
+GenomicsAssay {
+    integer max_insert_size  
+    float mean_depth  
+    float mean_insert_size  
+    integer mean_read_length  
+    string target_capture_kit  
+    string adapter_sequencing  
+    diGlobalID assay_id  
+    string assay_source  
+    EnumAssayType assay_type  
+    EnumSequencingStrategy experiment_strategy  
+    uriorcurieList external_id  
+    string flow_cell  
+    EnumSequencingInstrument instrument_model  
+    boolean is_adapter_trimmed  
+    boolean is_paired_end  
+    integer lane_number  
+    string library_name  
+    EnumSequencingPlatform platform  
+    EnumReadGroupQualityScale quality_scale  
+    EnumReferenceGenome reference_genome  
+    EnumSequencingMode sequencing_mode  
+    integer total_reads  
+    string workflow_endpoint  
+    string workflow_tool  
+    string workflow_type  
+    string workflow_version  
+}
 HashDigest {
     EnumFileHashType hash_type  
     string hash_value  
@@ -346,6 +374,29 @@ Sample {
     bsGlobalID sample_id  
     uriorcurie sample_type  
     uriorcurieList storage_method  
+    uriorcurieList external_id  
+}
+SequencingAssay {
+    string adapter_sequencing  
+    EnumSequencingStrategy experiment_strategy  
+    string flow_cell  
+    EnumSequencingInstrument instrument_model  
+    boolean is_adapter_trimmed  
+    boolean is_paired_end  
+    integer lane_number  
+    string library_name  
+    EnumSequencingPlatform platform  
+    EnumReadGroupQualityScale quality_scale  
+    EnumReferenceGenome reference_genome  
+    EnumSequencingMode sequencing_mode  
+    integer total_reads  
+    string workflow_endpoint  
+    string workflow_tool  
+    string workflow_type  
+    string workflow_version  
+    diGlobalID assay_id  
+    string assay_source  
+    EnumAssayType assay_type  
     uriorcurieList external_id  
 }
 Study {
@@ -391,6 +442,31 @@ Synonym {
     string display  
     string display_type  
     string language  
+}
+TranscriptomicsAssay {
+    EnumLibrarySelection library_selection  
+    EnumLibraryStrand library_strand  
+    string adapter_sequencing  
+    diGlobalID assay_id  
+    string assay_source  
+    EnumAssayType assay_type  
+    EnumSequencingStrategy experiment_strategy  
+    uriorcurieList external_id  
+    string flow_cell  
+    EnumSequencingInstrument instrument_model  
+    boolean is_adapter_trimmed  
+    boolean is_paired_end  
+    integer lane_number  
+    string library_name  
+    EnumSequencingPlatform platform  
+    EnumReadGroupQualityScale quality_scale  
+    EnumReferenceGenome reference_genome  
+    EnumSequencingMode sequencing_mode  
+    integer total_reads  
+    string workflow_endpoint  
+    string workflow_tool  
+    string workflow_type  
+    string workflow_version  
 }
 VirtualBiorepository {
     string name  
@@ -468,6 +544,12 @@ File ||--|| Study : "study_id"
 File ||--}o HashDigest : "hash"
 File ||--}o Sample : "sample_id"
 File ||--}o Subject : "subject_id"
+GenomicsAssay ||--|o ActivityDefinition : "activity_definition_id"
+GenomicsAssay ||--|| AccessPolicy : "access_policy_id"
+GenomicsAssay ||--|| Study : "study_id"
+GenomicsAssay ||--}o File : "file_id"
+GenomicsAssay ||--}o Sample : "sample_id"
+GenomicsAssay ||--}o Subject : "subject_id"
 Investigator ||--|| AccessPolicy : "access_policy_id"
 Investigator ||--|| Study : "study_id"
 Person ||--|| AccessPolicy : "access_policy_id"
@@ -483,6 +565,12 @@ Sample ||--|o Sample : "parent_sample_id"
 Sample ||--|| AccessPolicy : "access_policy_id"
 Sample ||--|| Study : "study_id"
 Sample ||--|| Subject : "subject_id"
+SequencingAssay ||--|o ActivityDefinition : "activity_definition_id"
+SequencingAssay ||--|| AccessPolicy : "access_policy_id"
+SequencingAssay ||--|| Study : "study_id"
+SequencingAssay ||--}o File : "file_id"
+SequencingAssay ||--}o Sample : "sample_id"
+SequencingAssay ||--}o Subject : "subject_id"
 Study ||--|o DOI : "do_id"
 Study ||--|o Study : "parent_study"
 Study ||--|| AccessPolicy : "access_policy_id"
@@ -502,6 +590,12 @@ SubjectAssertion ||--|| Study : "study_id"
 SubjectAssertion ||--|| Subject : "subject_id"
 SubjectAssertion ||--}o Concept : "concept, value_concept"
 Synonym ||--|o Concept : "concept_curie"
+TranscriptomicsAssay ||--|o ActivityDefinition : "activity_definition_id"
+TranscriptomicsAssay ||--|| AccessPolicy : "access_policy_id"
+TranscriptomicsAssay ||--|| Study : "study_id"
+TranscriptomicsAssay ||--}o File : "file_id"
+TranscriptomicsAssay ||--}o Sample : "sample_id"
+TranscriptomicsAssay ||--}o Subject : "subject_id"
 VirtualBiorepository ||--|| AccessPolicy : "access_policy_id"
 VirtualBiorepository ||--|| Study : "study_id"
 VirtualBiorepository ||--}| Investigator : "contact"

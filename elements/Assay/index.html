@@ -321,6 +321,11 @@
       Record &lt;|-- Assay
         click Record href "../Record/"
 
+
+      Assay &lt;|-- SequencingAssay
+        click SequencingAssay href "../SequencingAssay/"
+
+
       Assay : access_policy_id
 
 
@@ -407,7 +412,10 @@
 </code></pre>
 <h2 id="inheritance">Inheritance</h2>
 <ul>
-<li><strong>Assay</strong> [ <a href="../Record/">Record</a>]</li>
+<li><strong>Assay</strong> [ <a href="../Record/">Record</a>]<ul>
+<li><a href="../SequencingAssay/">SequencingAssay</a></li>
+</ul>
+</li>
 </ul>
 <h2 id="slots">Slots</h2>
 <table>
