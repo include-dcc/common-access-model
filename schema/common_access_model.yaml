@@ -125,7 +125,7 @@ types:
   pnGlobalID:
     name: pnGlobalID
     definition_uri: https://includedcc.org/common-access-model/PnGlobalID
-    description: Dewrangle pn global ID. For FHIR Person Resources.
+    description: Dewrangle p n global ID. For FHIR Person Resources.
     from_schema: https://includedcc.org/common-access-model
     base: str
     uri: xsd:string
@@ -32395,7 +32395,7 @@ classes:
     class_uri: cam:Dataset
 metamodel_version: 1.11.0
 source_file: common_access_model.yaml
-source_file_date: '2026-12-09T15:35:59'
+source_file_date: '2026-12-09T15:42:12'
 source_file_size: 45329
-generation_date: '2026-12-09T15:36:11'
+generation_date: '2026-12-09T15:42:24'
 
