@@ -1,0 +1,28 @@
+max_insert_size: 1098
+mean_insert_size: 384.9
+mean_depth: 44.32
+mean_read_length: 150
+library_name: LIB-TRIO1-MOTHER-WGS
+experiment_strategy: NCIT:C101294  # Whole Genome Sequencing
+is_paired_end: true
+platform: NCIT:C146817  # Illumina Sequencing
+instrument_model: OBI:0002129  # Illumina HiSeq X Ten
+total_reads: 596653993
+is_adapter_trimmed: true
+reference_genome: loinc:LA26806-2  # GRCh38
+workflow_type: alignment
+workflow_tool: kfdrc-alignment-workflow
+workflow_version: v2.10.0
+assay_id: di-891qkzc59i
+subject_id:
+- pt-nlpxyndlla
+sample_id:
+- bs-dy45fxh8vr
+file_id:
+- dr-8racu3r89t
+assay_type: OBI:0002117  # whole genome sequencing assay
+activity_definition_id: ad-9uamjmgmeq
+external_id:
+- https://example.org/cam-testdata/tiny/GenomicsAssay/trio1-mother-wgs
+access_policy_id: co-ajdm9fyxxz
+study_id: sd-7hwpqzc2yr
