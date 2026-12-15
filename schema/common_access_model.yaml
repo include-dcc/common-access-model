@@ -31520,6 +31520,7 @@ classes:
     from_schema: https://includedcc.org/common-access-model
     mappings:
     - linkml:Any
+    abstract: true
     class_uri: linkml:Any
   Record:
     name: Record
@@ -32395,7 +32396,7 @@ classes:
     class_uri: cam:Dataset
 metamodel_version: 1.11.0
 source_file: common_access_model.yaml
-source_file_date: '2026-12-09T15:44:34'
-source_file_size: 45329
-generation_date: '2026-12-09T15:44:43'
+source_file_date: '2026-12-15T16:37:33'
+source_file_size: 45348
+generation_date: '2026-12-15T16:37:46'
 
