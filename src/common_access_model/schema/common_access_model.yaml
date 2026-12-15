@@ -150,6 +150,7 @@ types:
 classes:
   Any:
     class_uri: linkml:Any
+    abstract: true
   Record:
     description: One row / entity within the database
     title: Record
