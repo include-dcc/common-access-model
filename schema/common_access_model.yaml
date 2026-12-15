@@ -31518,7 +31518,7 @@ classes:
     name: Any
     definition_uri: https://includedcc.org/common-access-model/Any
     from_schema: https://includedcc.org/common-access-model
-    mappings:
+    exact_mappings:
     - linkml:Any
     abstract: true
     class_uri: linkml:Any
@@ -31606,7 +31606,7 @@ classes:
     mixins:
     - Record
     slots:
-    - study_id
+    - StudyMetadata_study_id
     - participant_lifespan_stage
     - selection_criteria
     - study_design
@@ -31616,7 +31616,6 @@ classes:
     - research_domain
     - expected_number_of_participants
     - actual_number_of_participants
-    - StudyMetadata_study_id
     - external_id
     - Record_access_policy_id
     slot_usage:
@@ -32394,9 +32393,8 @@ classes:
         description: The list of files comprising this dataset.
         multivalued: true
     class_uri: cam:Dataset
-metamodel_version: 1.11.0
+metamodel_version: 1.12.0
 source_file: common_access_model.yaml
-source_file_date: '2026-12-15T16:37:33'
+source_file_date: '2026-12-15T20:26:12'
 source_file_size: 45348
-generation_date: '2026-12-15T16:37:46'
 
