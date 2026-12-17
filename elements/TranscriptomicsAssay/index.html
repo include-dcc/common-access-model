@@ -252,6 +252,28 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#examples">
+<span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+</a>
+<nav aria-label="Examples" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#example-transcriptomicsassay-001">
+<span class="md-ellipsis">
+      
+        Example: TranscriptomicsAssay-001
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#linkml-source">
 <span class="md-ellipsis">
       
@@ -714,6 +736,32 @@
 </tr>
 </tbody>
 </table>
+<h2 id="examples">Examples</h2>
+<h3 id="example-transcriptomicsassay-001">Example: TranscriptomicsAssay-001</h3>
+<div class="highlight"><pre><span></span><code><span class="nt">library_strand</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C150428</span><span class="w">  </span><span class="c1"># First-strand Library Sequencing</span>
+<span class="nt">library_selection</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C163988</span><span class="w">  </span><span class="c1"># Poly-A Enriched Genomic Library</span>
+<span class="nt">library_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">LIB-TRIO1-PROBAND-RNASEQ</span>
+<span class="nt">experiment_strategy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C192768</span><span class="w">  </span><span class="c1"># RNA Sequence Analysis</span>
+<span class="nt">is_paired_end</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">platform</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NCIT:C146817</span><span class="w">  </span><span class="c1"># Illumina Sequencing</span>
+<span class="nt">instrument_model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OBI:0002129</span><span class="w">  </span><span class="c1"># Illumina HiSeq X Ten</span>
+<span class="nt">total_reads</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">97548288</span>
+<span class="nt">is_adapter_trimmed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">reference_genome</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loinc:LA26806-2</span><span class="w">  </span><span class="c1"># GRCh38</span>
+<span class="nt">workflow_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rna-seq</span>
+<span class="nt">workflow_tool</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kfdrc-rnaseq-workflow</span>
+<span class="nt">workflow_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v4.0.0</span>
+<span class="nt">assay_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">di-rpcv9tvqwj</span>
+<span class="nt">subject_id</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pt-0u4gl52nuc</span>
+<span class="nt">sample_id</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bs-1zcz596f79</span>
+<span class="nt">assay_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OBI:0003090</span><span class="w">  </span><span class="c1"># bulk RNA-seq assay</span>
+<span class="nt">external_id</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://example.org/cam-testdata/tiny/TranscriptomicsAssay/trio1-proband-rnaseq</span>
+<span class="nt">access_policy_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">co-ajdm9fyxxz</span>
+<span class="nt">study_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sd-7hwpqzc2yr</span>
+</code></pre></div>
 <h2 id="linkml-source">LinkML Source</h2>
 <!-- TODO: investigate https://stackoverflow.com/questions/37606292/how-to-create-tabbed-code-blocks-in-mkdocs-or-sphinx -->
 <h3 id="direct">Direct</h3>
