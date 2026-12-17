@@ -1,0 +1,20 @@
+library_name: LIB-TRIO1-MOTHER-HIFI
+is_paired_end: false
+platform: NCIT:C146819  # SMRT Sequencing
+total_reads: 4500000
+is_adapter_trimmed: true
+reference_genome: loinc:LA26806-2  # GRCh38
+workflow_type: alignment
+workflow_tool: kfdrc-alignment-workflow
+workflow_version: v2.10.0
+sequencing_mode: CAMO:0000030  # Circular Consensus Sequencing (CCS)
+assay_id: di-dx75tcacyi
+subject_id:
+- pt-nlpxyndlla
+sample_id:
+- bs-dy45fxh8vr
+assay_type: OBI:0000626  # DNA sequencing assay
+external_id:
+- https://example.org/cam-testdata/tiny/SequencingAssay/trio1-mother-hifi
+access_policy_id: co-ajdm9fyxxz
+study_id: sd-7hwpqzc2yr

@@ -1,0 +1,23 @@
+library_strand: NCIT:C150428  # First-strand Library Sequencing
+library_selection: NCIT:C163988  # Poly-A Enriched Genomic Library
+library_name: LIB-TRIO1-PROBAND-RNASEQ
+experiment_strategy: NCIT:C192768  # RNA Sequence Analysis
+is_paired_end: true
+platform: NCIT:C146817  # Illumina Sequencing
+instrument_model: OBI:0002129  # Illumina HiSeq X Ten
+total_reads: 97548288
+is_adapter_trimmed: true
+reference_genome: loinc:LA26806-2  # GRCh38
+workflow_type: rna-seq
+workflow_tool: kfdrc-rnaseq-workflow
+workflow_version: v4.0.0
+assay_id: di-rpcv9tvqwj
+subject_id:
+- pt-0u4gl52nuc
+sample_id:
+- bs-1zcz596f79
+assay_type: OBI:0003090  # bulk RNA-seq assay
+external_id:
+- https://example.org/cam-testdata/tiny/TranscriptomicsAssay/trio1-proband-rnaseq
+access_policy_id: co-ajdm9fyxxz
+study_id: sd-7hwpqzc2yr
